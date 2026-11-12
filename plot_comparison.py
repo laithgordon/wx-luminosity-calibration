@@ -108,7 +108,7 @@ def draw(kind):
     ee = np.array(Q.EYS, float)
     lg = np.array([L_geom(x) for x in ee])
     with plt.rc_context(PRL):
-        fig, ax = plt.subplots(figsize=(3.5, 2.7))
+        fig, ax = plt.subplots(figsize=(3.4, 2.7))
         if kind == "L":
             ax.plot(ee, lg, "--", color="k", lw=1.0, zorder=3, label=r"$\mathscr{L}_{\rm geom}$")
         elif kind == "HD":
@@ -141,15 +141,15 @@ def draw(kind):
         ax.set_xlabel(r"$\varepsilon_y$ [nm]")
         if kind == "L":
             ax.set_ylabel(r"$\mathscr{L}\ [10^{34}\,\mathrm{cm^{-2}\,s^{-1}}]$")
-            ax.legend(loc="upper right", frameon=False, fontsize=5.4)
+            ax.legend(loc="upper right", frameon=False, fontsize=6.5)
             name = "WX_comparison_L_vs_ey"
         elif kind == "HD":
             ax.set_ylabel(r"$H_D = \mathscr{L}/\mathscr{L}_{\rm geom}$")
-            ax.legend(loc="upper right", frameon=False, fontsize=5.4)
+            ax.legend(loc="upper right", frameon=False, fontsize=6.5)
             name = "WX_comparison_HD_vs_ey"
         else:
             ax.set_ylabel(r"$\mathrm{STD}(\mathscr{L})/\mathscr{L}$  [%]")
-            ax.legend(loc="upper right", frameon=False, fontsize=5.4)
+            ax.legend(loc="upper right", frameon=False, fontsize=6.5)
             name = "WX_comparison_STD_vs_ey"
         _ticks_in(ax)
         save_fig(fig, name)
@@ -164,7 +164,7 @@ RATIO_STYLE = {("wx_cal", "wx_uncal"): (r"WarpX recommended / initial", "C0", "s
 def draw_ratio():
     C = curves()
     with plt.rc_context(PRL):
-        fig, ax = plt.subplots(figsize=(3.5, 2.7))
+        fig, ax = plt.subplots(figsize=(3.4, 2.7))
         ax.axhline(1.0, color="k", ls="--", lw=0.8, zorder=2)
         for (knum, kden), (lab, col, mk, ls) in RATIO_STYLE.items():
             en, Ln, sn, _ = C[knum]; ed, Ld, sd_, _ = C[kden]
@@ -187,7 +187,7 @@ def draw_ratio():
         plt.setp(ax.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor", fontsize=7)
         ax.set_xlabel(r"$\varepsilon_y$ [nm]")
         ax.set_ylabel(r"$\mathscr{L}_{\rm recommended}/\mathscr{L}_{\rm initial}$")
-        ax.legend(loc="upper right", frameon=False, fontsize=5.4)
+        ax.legend(loc="upper right", frameon=False, fontsize=6.5)
         _ticks_in(ax)
         save_fig(fig, "WX_comparison_ratio_vs_ey")
         plt.close(fig)
@@ -203,7 +203,7 @@ def draw_solver():
     C = curves()
     ee = np.array(Q.EYS, float)
     with plt.rc_context(PRL):
-        fig, ax = plt.subplots(figsize=(3.5, 2.7))
+        fig, ax = plt.subplots(figsize=(3.4, 2.7))
         ax.plot(ee, [L_geom(x) for x in ee], "--", color="k", lw=1.0, zorder=3, label=r"$\mathscr{L}_{\rm geom}$")
         for key, (lab, col, mk, ls) in SOLVER_STYLE.items():
             e, L, sd, N = C[key]
@@ -215,7 +215,7 @@ def draw_solver():
         ax.xaxis.set_major_formatter(mticker.FixedFormatter([f"{v:g}" for v in sorted(tks)]))
         ax.xaxis.set_minor_locator(mticker.NullLocator())
         ax.set_xlabel(r"$\varepsilon_y$ [nm]"); ax.set_ylabel(r"$\mathscr{L}\ [10^{34}\,\mathrm{cm^{-2}\,s^{-1}}]$")
-        ax.legend(loc="upper right", frameon=False, fontsize=5.6)
+        ax.legend(loc="upper right", frameon=False, fontsize=6.5)
         _ticks_in(ax)
         save_fig(fig, "WX_solver_L_vs_ey"); plt.close(fig)
     return C

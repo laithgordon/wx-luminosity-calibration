@@ -269,7 +269,7 @@ def draw():
     r1 = np.array([A["R1"][e] for e in Q.EYS])
     F, S = A["fits"]["all_8"], A["slopes"]["all_8"]
     with plt.rc_context(PRL):
-        fig, (ax, ax2) = plt.subplots(2, 1, figsize=(3.5, 5.0), sharex=True)   # vertical stack, one journal column, shared x
+        fig, (ax, ax2) = plt.subplots(2, 1, figsize=(3.4, 5.0), sharex=True)   # vertical stack, one journal column, shared x
         dx = np.geomspace(Da.min() / 1.15, Da.max() * 1.15, 200); lx = np.log(dx)
         Dt, R1t, Rgt, Dstar = R1_table()
         ax.plot(dx, np.interp(dx, Dt, 1.0 / R1t), "-", color="0.25", lw=1.0, zorder=4,
@@ -287,13 +287,13 @@ def draw():
         ax.errorbar(Da, g, yerr=sc, fmt="none", ecolor="k", elinewidth=0.6, capsize=2.0, capthick=0.6, zorder=6,
                     label=r"seed scatter $\oplus$ Gaussian-fit uncertainty")
         for e, d, y in zip(Q.EYS, Da, g):
-            ax.annotate(fr"${e:g}\,$nm", (d, y), textcoords="offset points", xytext=(3, 3), fontsize=5.2)
+            ax.annotate(fr"${e:g}\,$nm", (d, y), textcoords="offset points", xytext=(3, 3), fontsize=6.3)
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.xaxis.set_minor_formatter(mticker.NullFormatter())
         ax.yaxis.set_major_locator(mticker.FixedLocator([0.2, 0.25, 0.3, 0.35]))
         ax.yaxis.set_major_formatter(mticker.FormatStrFormatter("%g")); ax.yaxis.set_minor_formatter(mticker.NullFormatter())
         ax.set_ylabel(r"$\sigma_y^{\min}/\sigma_y^*$")                       # x label only on the lower (shared) axis
-        ax.legend(loc="lower left", frameon=False, fontsize=5.4, borderaxespad=0.3)
+        ax.legend(loc="lower left", frameon=False, fontsize=6.5, borderaxespad=0.3)
         ax.set_ylim(0.165, None)
         ax.text(0.97, 0.95, "(a)", transform=ax.transAxes, ha="right", va="top", fontsize=7)
         _ticks_in(ax)
@@ -313,7 +313,7 @@ def draw():
         ax2.set_xlabel(r"$D_y(\varepsilon_y)$")
         ax2.set_ylabel(r"extracted / $(1/R_1)$")
         ax2.set_ylim(bottom=0.9)
-        ax2.legend(loc="lower right", frameon=False, fontsize=5.6)
+        ax2.legend(loc="lower right", frameon=False, fontsize=6.5)
         ax2.text(0.03, 0.95, "(b)", transform=ax2.transAxes, va="top", fontsize=7)
         _ticks_in(ax2)
         fig.tight_layout()

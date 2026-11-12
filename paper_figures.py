@@ -41,7 +41,7 @@ GP_Q = _GPC["q_n_fit"]
 NY_ANOMALY = (0.5,)                     # e_y whose n_y^req is anomalous: faded, labelled, excluded from the fits
 NM_ANOMALY = (0.5, 1)                   # e_y whose n_m^req is anomalous (highest-D_y regime): faded, labelled, excluded from the fit
 
-PRL = {'font.family': 'serif', 'font.size': 8, 'axes.labelsize': 8.5, 'axes.titlesize': 8, 'legend.fontsize': 6.5,
+PRL = {'font.family': 'serif', 'font.size': 8, 'axes.labelsize': 8.5, 'axes.titlesize': 8, 'legend.fontsize': 7,
        'xtick.labelsize': 7, 'ytick.labelsize': 7, 'axes.linewidth': 0.7, 'axes.grid': True, 'grid.alpha': 0.25,
        'grid.linewidth': 0.4, 'lines.linewidth': 1.0, 'lines.markersize': 3.2, 'text.usetex': False,
        'mathtext.fontset': 'cm', 'pdf.fonttype': 42, 'ps.fonttype': 42}
@@ -72,7 +72,7 @@ def compact_ladder(name, lad, key, reqs, xlabel, log_base, ticks=None):
     reqd = {e: r for e, D, r in reqs}
     eys = [e for e in Q.EYS if e in lad and e in reqd]
     with plt.rc_context(PRL):
-        fig, ax = plt.subplots(figsize=(3.5, 2.7))
+        fig, ax = plt.subplots(figsize=(3.4, 2.7))
         colors = plt.cm.viridis(np.linspace(0.05, 0.92, len(eys)))
         for e, c in zip(eys, colors):
             d = lad[e]; r = reqd[e]; Linf = r["Linf"]
@@ -108,8 +108,8 @@ def compact_ladder(name, lad, key, reqs, xlabel, log_base, ticks=None):
                     plt.Line2D([0], [0], marker="*", color="0.35", lw=0, markersize=6, markeredgecolor="black", markeredgewidth=0.35)]
         labels += [fr"plateau rungs ({fmt_n(n_pl)} seeds, $\pm$STD)", fr"bracket rungs ({fmt_n(n_br)} seeds, $\pm$STD)",
                    "other rungs (1 seed)", r"$n^{\mathrm{req}}$ at $0.95\,\mathscr{L}_\infty$"]
-        ax.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False, fontsize=5.6,
-                  ncol=4, columnspacing=0.8, handletextpad=0.3, borderaxespad=0.0)
+        ax.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False, fontsize=7,
+                  ncol=2, columnspacing=0.8, handletextpad=0.3, borderaxespad=0.0)
         save_fig(fig, name)
         plt.close(fig)
 
@@ -137,7 +137,7 @@ def WX_nm_req_calibration(A):
     use = np.array([ee not in NM_ANOMALY for ee in e])
     out = {}
     with plt.rc_context(PRL):
-        fig, ax = plt.subplots(figsize=(3.5, 2.7))
+        fig, ax = plt.subplots(figsize=(3.4, 2.7))
         ax.errorbar(D[use], rho[use], yerr=[(nr[use] - p16[use]) / cells[use], (p84[use] - nr[use]) / cells[use]], fmt="o", ms=4.5,
                     color="C3", capsize=1.5, ecolor="C3", elinewidth=0.7, lw=0, zorder=5, label="convergence")
         if (~use).any():
@@ -170,16 +170,16 @@ def WX_nm_req_calibration(A):
                                fit_set=[float(x) for x in e[use]],
                                grids=sorted({float(c) for c in cells[use]}))
             ax.text(0.97, 0.04, fr"$\chi^2/\mathrm{{ndf}} = {f['chi2']:.2f}/{f['ndf']}$", transform=ax.transAxes, ha="right", va="bottom",
-                    fontsize=6.5, linespacing=1.2, bbox=dict(facecolor="white", alpha=0.85, edgecolor="0.5", boxstyle="round,pad=0.25"))
+                    fontsize=7, linespacing=1.2, bbox=dict(facecolor="white", alpha=0.85, edgecolor="0.5", boxstyle="round,pad=0.25"))
         mg, eg = _stdform(GP_CM)
         ax.plot(dx, GP_CM * dx ** (GP_S - Q.Q_P), ":", color="0.4", lw=1.1, zorder=4,
                 label=fr"GP++ fit: $C_m={mg}\!\times\!10^{{{eg}}}$, $s={GP_S:.2f}$")
         for ee, dd, rr in zip(e, D, rho):
-            ax.annotate(fr"${ee:g}\,$nm", (dd, rr), textcoords="offset points", xytext=(5, -3), fontsize=5.6)
+            ax.annotate(fr"${ee:g}\,$nm", (dd, rr), textcoords="offset points", xytext=(5, -3), fontsize=6.5)
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.xaxis.set_minor_formatter(mticker.NullFormatter())     # majors only (10^2)
         ax.set_xlabel(r"$D_y(\varepsilon_y)$"); ax.set_ylabel(r"$n_m^{\mathrm{req}}/(n_x n_y n_z)$")
-        _ticks_in(ax); ax.legend(loc="upper left", frameon=False, fontsize=6.2)
+        _ticks_in(ax); ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False, fontsize=7, ncol=1, borderaxespad=0.0)
         save_fig(fig, "WX_nm_req_convergence"); plt.close(fig)
     out["excluded"] = [float(x) for x in e[~use]]
     return out
@@ -195,7 +195,7 @@ def WX_ny_req_calibration(B):
     w = 1 / sig[use] ** 2; a_th = float(np.sum(w * (np.log(nr[use]) - Q.Q_N * np.log(D[use]))) / w.sum())
     chi2_th = float(np.sum(w * (np.log(nr[use]) - a_th - Q.Q_N * np.log(D[use])) ** 2)); Cy_th = math.exp(a_th)
     with plt.rc_context(PRL):
-        fig, ax = plt.subplots(figsize=(3.5, 2.7))
+        fig, ax = plt.subplots(figsize=(3.4, 2.7))
         ax.errorbar(D[use], nr[use], yerr=[nr[use] - p16[use], p84[use] - nr[use]], fmt="o", ms=4.5, color="C3", capsize=1.5,
                     ecolor="C3", elinewidth=0.7, lw=0, zorder=5, label="convergence")
         if (~use).any():   # anomalous point(s): same marker at low opacity, labelled, not fitted, not in the legend
@@ -214,14 +214,14 @@ def WX_ny_req_calibration(B):
         mg, eg = _stdform(GP_CY)
         ax.plot(dx, GP_CY * dx ** GP_Q, ":", color="0.4", lw=1.1, zorder=4, label=fr"GP++ fit: $C_y={mg}\!\times\!10^{{{eg}}}$, $q={GP_Q:.2f}$")
         ax.text(0.97, 0.04, fr"$\chi^2/\mathrm{{ndf}} = {f['chi2']:.2f}/{f['ndf']}$", transform=ax.transAxes, ha="right", va="bottom",
-                fontsize=6.5, linespacing=1.2, bbox=dict(facecolor="white", alpha=0.85, edgecolor="0.5", boxstyle="round,pad=0.25"))
+                fontsize=7, linespacing=1.2, bbox=dict(facecolor="white", alpha=0.85, edgecolor="0.5", boxstyle="round,pad=0.25"))
         for ee, dd, rr in zip(e, D, nr):
-            ax.annotate(fr"${ee:g}\,$nm", (dd, rr), textcoords="offset points", xytext=(5, -3), fontsize=5.6)
+            ax.annotate(fr"${ee:g}\,$nm", (dd, rr), textcoords="offset points", xytext=(5, -3), fontsize=6.5)
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.xaxis.set_minor_formatter(mticker.NullFormatter())     # majors only (10^2)
-        ax.set_ylim(min(p16.min(), 40) * 0.8, max(nr.max(), 200) * 3.2)      # headroom for the legend; long MC tails clipped (values in RESULTS)
+        ax.set_ylim(min(p16.min(), 40) * 0.8, max(nr.max(), 200) * 1.3)      # long MC tails clipped (values in RESULTS)
         ax.set_xlabel(r"$D_y(\varepsilon_y)$"); ax.set_ylabel(r"$n_y^{\mathrm{req}}$")
-        _ticks_in(ax); ax.legend(loc="upper left", frameon=False, fontsize=6.2)
+        _ticks_in(ax); ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False, fontsize=7, ncol=1, borderaxespad=0.0)
         save_fig(fig, "WX_ny_req_convergence"); plt.close(fig)
     # kappa: the per-point route (S3/S4) only. c_y is the WarpX deck cut, not a shared default.
     kap = Q.kappa_drift(D[use], nr[use], sig[use], c_y=Q.C_Y_WX)
@@ -270,7 +270,7 @@ def kappa_vs_Dy(B, c_y=None):
     out = {"WX": kap}
     gp = _gp_kappa()
     with plt.rc_context(PRL):
-        fig_, ax = plt.subplots(figsize=(3.5, 2.7))
+        fig_, ax = plt.subplots(figsize=(3.4, 2.7))
         dx = np.geomspace(D.min() * 0.75, D.max() * 1.35, 60)
         dodge = 1.018                                    # +/-1.8% in D_y, purely cosmetic
         ax.errorbar(D[use] * dodge, k, yerr=ks, fmt="o", ms=4.5, color="C3", capsize=1.5, ecolor="C3",
@@ -296,8 +296,8 @@ def kappa_vs_Dy(B, c_y=None):
         ax.set_xlabel(r"$D_y(\varepsilon_y)$")
         ax.set_ylabel(fr"$\kappa = n_y^{{\mathrm{{req}}}}/(2c_y R(D_y) D_y^{{1/4}})$")
         _ticks_in(ax)
-        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.06), frameon=False, fontsize=5.8,
-                  ncol=2, columnspacing=1.0, handletextpad=0.4, borderaxespad=0.0)
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.03), frameon=False, fontsize=7,
+                  ncol=1, handletextpad=0.4, borderaxespad=0.0)
         save_fig(fig_, "kappa_vs_Dy"); plt.close(fig_)
     return out
 
