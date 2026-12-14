@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Every number quoted from the WarpX side of the paper, computed from data/ alone and printed to stdout.
+"""The WarpX calibration numbers quoted in the paper, computed from data/ alone and printed to stdout.
 
 Each quantity is taken from the same code path that draws the corresponding figure, so a number and its figure can
 never disagree: luminosities and ratios from plot_comparison.curves() / plot_extension.series(), H_D from the same
 luminosities over plot_comparison.L_geom, kappa from paper_figures.kappa_vs_Dy, the convergence fits from
-paper_figures.WX_{nm,ny}_req_calibration, and the pinched-core values from plot_core_width.draw(). The figure-saving
-calls are suppressed here, so running this script never touches plots/.
+paper_figures.WX_{nm,ny}_req_calibration, and the pinched-core widths from plot_core_width.draw(). The figure-saving
+calls are suppressed here, so running this script never touches plots/. The fits to the original pinched-core scan are
+included only with core_width_syst.ORIGINAL_CORE_WIDTH_FITS = True.
 
 Uncertainties: std = sample standard deviation over independent seeds (ddof = 1); se = std/sqrt(n_seeds). Ratios carry
 the quadrature sum of relative standard errors. Same-seed repeat runs are averaged before the seed statistics.
@@ -23,6 +24,7 @@ import paper_figures as PF
 import plot_comparison as PC
 import plot_extension as PX
 import plot_core_width as PCW
+import core_width_syst as CWS
 
 ROOT = Path(__file__).resolve().parent
 PS1_PUBLISHED = 1.35                                  # 1e34 cm^-2 s^-1, the published PS1 luminosity
@@ -116,9 +118,10 @@ def main(json_path=None):
     for e, d, g, sd, fe, ge, rr, ns, th, n in rows:
         r1 = float(np.interp(d, Dt, R1t))
         core[f"{e:g}"] = dict(D_y=float(d), sigma_min_over_sigma0=float(g), err=float(ge), seed_std=float(sd), fit_err=float(fe),
-                              n_seeds=int(n), sigma_min_nm=float(g) * Q.sigma_y(float(e)) * 1e9,
-                              R_measured=1 / float(g), R1_predicted=r1, measured_over_theory=float(g) * r1)
-    out["pinched_core"] = dict(points=core, free_fit=fit)
+                              n_seeds=int(n), sigma_min_nm=float(g) * Q.sigma_y(float(e)) * 1e9)
+        if CWS.ORIGINAL_CORE_WIDTH_FITS:
+            core[f"{e:g}"].update(R_measured=1 / float(g), R1_predicted=r1, measured_over_theory=float(g) * r1)
+    out["pinched_core"] = dict(points=core, **(dict(free_fit=fit) if CWS.ORIGINAL_CORE_WIDTH_FITS else {}))
 
     out["locus_constants_frozen"] = dict(n_m=f"{Q.LOCUS_NM_PREFACTOR} D_y^{Q.LOCUS_NM_EXPONENT}",
                                          n_y=f"smallest of {Q.LOCUS_NY_RUNGS} >= {Q.LOCUS_NY_PREFACTOR} D_y^{Q.LOCUS_NY_EXPONENT}")

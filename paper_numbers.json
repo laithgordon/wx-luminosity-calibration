@@ -3409,12 +3409,6 @@
      "value": 0.002184795542882053,
      "definition": "sample standard deviation over seeds (ddof = 1) of the per-seed core minimum, and the mean Gaussian-fit parameter error, added in quadrature; normalised by sigma_y^*"
     },
-    "first_waist_prediction_1_over_R1": 0.18850242938382694,
-    "measured_over_prediction": 1.3611433874275867,
-    "measured_over_prediction_uncertainty": {
-     "value": 0.011590277907948825,
-     "definition": "the width uncertainty times R_1"
-    },
     "n_seeds": 10,
     "n_y": 2048,
     "n_m": 4334528,
@@ -3427,12 +3421,6 @@
     "uncertainty": {
      "value": 0.003176182892068023,
      "definition": "sample standard deviation over seeds (ddof = 1) of the per-seed core minimum, and the mean Gaussian-fit parameter error, added in quadrature; normalised by sigma_y^*"
-    },
-    "first_waist_prediction_1_over_R1": 0.20129183801589837,
-    "measured_over_prediction": 1.2693413759438466,
-    "measured_over_prediction_uncertainty": {
-     "value": 0.01577899493280578,
-     "definition": "the width uncertainty times R_1"
     },
     "n_seeds": 10,
     "n_y": 2048,
@@ -3447,12 +3435,6 @@
      "value": 0.006269999785012574,
      "definition": "sample standard deviation over seeds (ddof = 1) of the per-seed core minimum, and the mean Gaussian-fit parameter error, added in quadrature; normalised by sigma_y^*"
     },
-    "first_waist_prediction_1_over_R1": 0.21572445529997336,
-    "measured_over_prediction": 1.28166084734475,
-    "measured_over_prediction_uncertainty": {
-     "value": 0.029064853942006214,
-     "definition": "the width uncertainty times R_1"
-    },
     "n_seeds": 10,
     "n_y": 1024,
     "n_m": 446211,
@@ -3465,12 +3447,6 @@
     "uncertainty": {
      "value": 0.010463578132503032,
      "definition": "sample standard deviation over seeds (ddof = 1) of the per-seed core minimum, and the mean Gaussian-fit parameter error, added in quadrature; normalised by sigma_y^*"
-    },
-    "first_waist_prediction_1_over_R1": 0.23212970299729316,
-    "measured_over_prediction": 1.2964551524402246,
-    "measured_over_prediction_uncertainty": {
-     "value": 0.04507642924363302,
-     "definition": "the width uncertainty times R_1"
     },
     "n_seeds": 10,
     "n_y": 1024,
@@ -3485,12 +3461,6 @@
      "value": 0.01194387409212921,
      "definition": "sample standard deviation over seeds (ddof = 1) of the per-seed core minimum, and the mean Gaussian-fit parameter error, added in quadrature; normalised by sigma_y^*"
     },
-    "first_waist_prediction_1_over_R1": 0.2509164108860388,
-    "measured_over_prediction": 1.180528537496393,
-    "measured_over_prediction_uncertainty": {
-     "value": 0.04760100804069719,
-     "definition": "the width uncertainty times R_1"
-    },
     "n_seeds": 10,
     "n_y": 1024,
     "n_m": 45586,
@@ -3503,12 +3473,6 @@
     "uncertainty": {
      "value": 0.012428814519366203,
      "definition": "sample standard deviation over seeds (ddof = 1) of the per-seed core minimum, and the mean Gaussian-fit parameter error, added in quadrature; normalised by sigma_y^*"
-    },
-    "first_waist_prediction_1_over_R1": 0.2632158715363947,
-    "measured_over_prediction": 1.1811307152701738,
-    "measured_over_prediction_uncertainty": {
-     "value": 0.047219092248575435,
-     "definition": "the width uncertainty times R_1"
     },
     "n_seeds": 10,
     "n_y": 1024,
@@ -3523,12 +3487,6 @@
      "value": 0.018551342750773147,
      "definition": "sample standard deviation over seeds (ddof = 1) of the per-seed core minimum, and the mean Gaussian-fit parameter error, added in quadrature; normalised by sigma_y^*"
     },
-    "first_waist_prediction_1_over_R1": 0.27261656450111926,
-    "measured_over_prediction": 1.2153261104481945,
-    "measured_over_prediction_uncertainty": {
-     "value": 0.06804921331439118,
-     "definition": "the width uncertainty times R_1"
-    },
     "n_seeds": 10,
     "n_y": 1024,
     "n_m": 14000,
@@ -3541,12 +3499,6 @@
     "uncertainty": {
      "value": 0.022735441570716594,
      "definition": "sample standard deviation over seeds (ddof = 1) of the per-seed core minimum, and the mean Gaussian-fit parameter error, added in quadrature; normalised by sigma_y^*"
-    },
-    "first_waist_prediction_1_over_R1": 0.2803338625710704,
-    "measured_over_prediction": 1.247491309621447,
-    "measured_over_prediction_uncertainty": {
-     "value": 0.08110130314689576,
-     "definition": "the width uncertainty times R_1"
     },
     "n_seeds": 10,
     "n_y": 1024,
@@ -3565,314 +3517,6 @@
    "PQ 2 nm, n_y 1024, n_m/n_m^cons 0.695": "10 runs: off the locus rule",
    "PQ 4 nm, n_y 1024, n_m/n_m^cons 0.77": "10 runs: off the locus rule",
    "PQ 8 nm, n_y 1024, n_m/n_m^cons 0.877": "10 runs: off the locus rule"
-  },
-  "luminosity_at_refined_grid": {
-   "rows": [
-    {
-     "e_y_nm": 0.5,
-     "refined": {
-      "n_y": 2048,
-      "n_m": 4334528,
-      "n_seeds": 10,
-      "L_mean_1e34": 11.7910509,
-      "L_se_1e34": {
-       "value": 0.004115798573653554,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "recommended": {
-      "n_y": 512,
-      "n_m": 4334528,
-      "n_seeds": 15,
-      "L_mean_1e34": 11.76221486666667,
-      "L_se_1e34": {
-       "value": 0.0030816780182644186,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "n_m_refined_over_recommended": 1.0,
-     "L_ratio": 1.0024515819223,
-     "L_ratio_se": {
-      "value": 0.0004375178546999987,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    },
-    {
-     "e_y_nm": 1,
-     "refined": {
-      "n_y": 2048,
-      "n_m": 1391638,
-      "n_seeds": 10,
-      "L_mean_1e34": 7.9233400000000005,
-      "L_se_1e34": {
-       "value": 0.006196700819342861,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "recommended": {
-      "n_y": 512,
-      "n_m": 1391638,
-      "n_seeds": 15,
-      "L_mean_1e34": 7.889410800000002,
-      "L_se_1e34": {
-       "value": 0.005852138444477649,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "n_m_refined_over_recommended": 1.0,
-     "L_ratio": 1.0043005999890382,
-     "L_ratio_se": {
-      "value": 0.001082539502867009,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    },
-    {
-     "e_y_nm": 2,
-     "refined": {
-      "n_y": 1024,
-      "n_m": 446211,
-      "n_seeds": 10,
-      "L_mean_1e34": 5.2164951,
-      "L_se_1e34": {
-       "value": 0.009454373203796575,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "recommended": {
-      "n_y": 256,
-      "n_m": 446211,
-      "n_seeds": 15,
-      "L_mean_1e34": 5.129227133333332,
-      "L_se_1e34": {
-       "value": 0.011579759394599915,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "n_m_refined_over_recommended": 1.0,
-     "L_ratio": 1.017013862790271,
-     "L_ratio_se": {
-      "value": 0.002944349815238588,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    },
-    {
-     "e_y_nm": 4,
-     "refined": {
-      "n_y": 1024,
-      "n_m": 142808,
-      "n_seeds": 10,
-      "L_mean_1e34": 3.3887199000000003,
-      "L_se_1e34": {
-       "value": 0.014686447328858428,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "recommended": {
-      "n_y": 256,
-      "n_m": 142808,
-      "n_seeds": 15,
-      "L_mean_1e34": 3.3698734999999997,
-      "L_se_1e34": {
-       "value": 0.014145085197861534,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "n_m_refined_over_recommended": 1.0,
-     "L_ratio": 1.005592613491278,
-     "L_ratio_se": {
-      "value": 0.006067148488268516,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    },
-    {
-     "e_y_nm": 8,
-     "refined": {
-      "n_y": 1024,
-      "n_m": 45586,
-      "n_seeds": 10,
-      "L_mean_1e34": 2.2854396,
-      "L_se_1e34": {
-       "value": 0.01665233265154697,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "recommended": {
-      "n_y": 256,
-      "n_m": 45586,
-      "n_seeds": 15,
-      "L_mean_1e34": 2.2688437333333336,
-      "L_se_1e34": {
-       "value": 0.014533252223932694,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "n_m_refined_over_recommended": 1.0,
-     "L_ratio": 1.0073146803470172,
-     "L_ratio_se": {
-      "value": 0.009772570119321871,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    },
-    {
-     "e_y_nm": 12,
-     "refined": {
-      "n_y": 1024,
-      "n_m": 22000,
-      "n_seeds": 10,
-      "L_mean_1e34": 1.8027251333333332,
-      "L_se_1e34": {
-       "value": 0.009365957580376255,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "recommended": {
-      "n_y": 256,
-      "n_m": 23337,
-      "n_seeds": 15,
-      "L_mean_1e34": 1.8003626,
-      "L_se_1e34": {
-       "value": 0.007495683056520572,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "n_m_refined_over_recommended": 0.9427090028709774,
-     "L_ratio": 1.0013122541722057,
-     "L_ratio_se": {
-      "value": 0.0066665731732383675,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    },
-    {
-     "e_y_nm": 16,
-     "refined": {
-      "n_y": 1024,
-      "n_m": 14000,
-      "n_seeds": 10,
-      "L_mean_1e34": 1.5327313166666667,
-      "L_se_1e34": {
-       "value": 0.005970612312750404,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "recommended": {
-      "n_y": 256,
-      "n_m": 14499,
-      "n_seeds": 15,
-      "L_mean_1e34": 1.5225554666666665,
-      "L_se_1e34": {
-       "value": 0.0047142431800486165,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "n_m_refined_over_recommended": 0.9655838333678185,
-     "L_ratio": 1.0066834018351254,
-     "L_ratio_se": {
-      "value": 0.005009308110642052,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    },
-    {
-     "e_y_nm": 20,
-     "refined": {
-      "n_y": 1024,
-      "n_m": 10000,
-      "n_seeds": 10,
-      "L_mean_1e34": 1.3453449499999999,
-      "L_se_1e34": {
-       "value": 0.009345794352556547,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "recommended": {
-      "n_y": 256,
-      "n_m": 10000,
-      "n_seeds": 15,
-      "L_mean_1e34": 1.335434511111111,
-      "L_se_1e34": {
-       "value": 0.0061597336846649815,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "n_m_refined_over_recommended": 1.0,
-     "L_ratio": 1.0074211343247699,
-     "L_ratio_se": {
-      "value": 0.008400526060172851,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    }
-   ],
-   "provenance": {
-    "selection": "refined: the core-width runs above; recommended: solver 3d; (n_x, n_z) = (512, 128); n_y = n_y^cons(e_y); |n_m / n_m^cons(e_y) - 1| < 0.02, with n_y^cons and n_m^cons the frozen production locus (see 'fits.conservative_loci')",
-    "definition": "L_ratio = refined / recommended, each a mean over per-seed means of data/results.csv"
-   }
-  },
-  "width_at_halved_cell": {
-   "rows": [
-    {
-     "e_y_nm": 0.5,
-     "coarser_grid": {
-      "n_y": 1024,
-      "n_m": 2500000,
-      "n_seeds": 10,
-      "occupancy_over_recommended": 0.2883820401562023,
-      "sigma_min_over_sigma_y_star": 0.2562209424828083,
-      "se": {
-       "value": 0.00036341069924128363,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "finer_grid": {
-      "n_y": 2048,
-      "n_m": 4334528,
-      "n_seeds": 10,
-      "occupancy_over_recommended": 0.2500000055508366,
-      "sigma_min_over_sigma_y_star": 0.2565788352698317,
-      "se": {
-       "value": 0.0002554803346343879,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "relative_change": 0.001396813170521538,
-     "relative_change_se": {
-      "value": 0.0017353861040152153,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    },
-    {
-     "e_y_nm": 1,
-     "coarser_grid": {
-      "n_y": 1024,
-      "n_m": 880000,
-      "n_seeds": 10,
-      "occupancy_over_recommended": 0.3161742842832264,
-      "sigma_min_over_sigma_y_star": 0.25582460913828486,
-      "se": {
-       "value": 0.0004485588746004649,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "finer_grid": {
-      "n_y": 2048,
-      "n_m": 1391638,
-      "n_seeds": 10,
-      "occupancy_over_recommended": 0.25000008444962535,
-      "sigma_min_over_sigma_y_star": 0.25550805863336634,
-      "se": {
-       "value": 0.00045921880356823914,
-       "definition": "standard error of the mean: sample standard deviation (ddof = 1) / sqrt(n_seeds)"
-      }
-     },
-     "relative_change": -0.0012373731596220239,
-     "relative_change_se": {
-      "value": 0.0025077817939799583,
-      "definition": "standard error: the relative standard errors of numerator and denominator added in quadrature"
-     }
-    }
-   ],
-   "provenance": {
-    "selection": "phases PQ, PQ2 at n_y = 2 n_y^cons and n_y = 4 n_y^cons; widths as in the core-width rows above",
-    "definition": "relative_change = (width at 4 n_y^cons) / (width at 2 n_y^cons) - 1, at each emittance"
-   }
   }
  },
  "core_width_systematic": {
@@ -4000,12 +3644,6 @@
     "total": {
      "value": 0.030283501359771654,
      "definition": "se (+) systematic (maximum deviation), in quadrature"
-    },
-    "R_1": 5.304971417444223,
-    "extracted_over_prediction": 1.3611433874275867,
-    "extracted_over_prediction_total": {
-     "value": 0.16065310913372188,
-     "definition": "the total uncertainty times R_1"
     }
    },
    {
@@ -4084,12 +3722,6 @@
     "total": {
      "value": 0.03219742238659928,
      "definition": "se (+) systematic (maximum deviation), in quadrature"
-    },
-    "R_1": 4.967911316508612,
-    "extracted_over_prediction": 1.2693413759438466,
-    "extracted_over_prediction_total": {
-     "value": 0.15995393903679428,
-     "definition": "the total uncertainty times R_1"
     }
    },
    {
@@ -4168,12 +3800,6 @@
     "total": {
      "value": 0.034933859187452725,
      "definition": "se (+) systematic (maximum deviation), in quadrature"
-    },
-    "R_1": 4.635543052406648,
-    "extracted_over_prediction": 1.28166084734475,
-    "extracted_over_prediction_total": {
-     "value": 0.16193740825014863,
-     "definition": "the total uncertainty times R_1"
     }
    },
    {
@@ -4252,12 +3878,6 @@
     "total": {
      "value": 0.025853867520141627,
      "definition": "se (+) systematic (maximum deviation), in quadrature"
-    },
-    "R_1": 4.307936412651426,
-    "extracted_over_prediction": 1.2964551524402246,
-    "extracted_over_prediction_total": {
-     "value": 0.11137681729788414,
-     "definition": "the total uncertainty times R_1"
     }
    },
    {
@@ -4336,12 +3956,6 @@
     "total": {
      "value": 0.023102266054973255,
      "definition": "se (+) systematic (maximum deviation), in quadrature"
-    },
-    "R_1": 3.9853909772931515,
-    "extracted_over_prediction": 1.180528537496393,
-    "extracted_over_prediction_total": {
-     "value": 0.09207156269051626,
-     "definition": "the total uncertainty times R_1"
     }
    },
    {
@@ -4420,12 +4034,6 @@
     "total": {
      "value": 0.016768810847508635,
      "definition": "se (+) systematic (maximum deviation), in quadrature"
-    },
-    "R_1": 3.7991629994155978,
-    "extracted_over_prediction": 1.1811307152701738,
-    "extracted_over_prediction_total": {
-     "value": 0.06370744571605372,
-     "definition": "the total uncertainty times R_1"
     }
    },
    {
@@ -4504,12 +4112,6 @@
     "total": {
      "value": 0.016388891821637122,
      "definition": "se (+) systematic (maximum deviation), in quadrature"
-    },
-    "R_1": 3.6681556816988437,
-    "extracted_over_prediction": 1.2153261104481945,
-    "extracted_over_prediction_total": {
-     "value": 0.06011700665228592,
-     "definition": "the total uncertainty times R_1"
     }
    },
    {
@@ -4588,352 +4190,9 @@
     "total": {
      "value": 0.021017766974166657,
      "definition": "se (+) systematic (maximum deviation), in quadrature"
-    },
-    "R_1": 3.567175191853533,
-    "extracted_over_prediction": 1.247491309621447,
-    "extracted_over_prediction_total": {
-     "value": 0.0749740569384058,
-     "definition": "the total uncertainty times R_1"
     }
    }
-  ],
-  "exponent_fit": {
-   "all_8": {
-    "emittances_nm": [
-     0.5,
-     1,
-     2,
-     4,
-     8,
-     12,
-     16,
-     20
-    ],
-    "law": "ln(sigma_y*/sigma_min) = a + q ln D_y",
-    "q": {
-     "estimate": 0.1662868528256521,
-     "uncertainty": {
-      "value": 0.05166512606255821,
-      "definition": "1-sigma parameter uncertainty from the covariance of the weighted least-squares fit of ln R = a + q ln D_y, weights 1/sigma_ln^2 with sigma on ln R = (se (+) systematic) / value (not rescaled by chi2/ndf)"
-     }
-    },
-    "a": {
-     "estimate": 0.5817884131497506,
-     "uncertainty": {
-      "value": 0.18145220879122115,
-      "definition": "1-sigma parameter uncertainty from the covariance of the weighted least-squares fit of ln R = a + q ln D_y, weights 1/sigma_ln^2 with sigma on ln R = (se (+) systematic) / value (not rescaled by chi2/ndf)"
-     }
-    },
-    "cov_a_q": -0.009281023937161528,
-    "Lambda": {
-     "estimate": 1.7892354633210104,
-     "uncertainty": {
-      "value": 0.3246607268671813,
-      "definition": "Lambda = exp(a); uncertainty Lambda * sigma_a"
-     }
-    },
-    "chi2": 1.4828127368895474,
-    "ndf": 6,
-    "p_value": 0.9606280639122166,
-    "pull": {
-     "value": -0.9486698457872883,
-     "definition": "(q - q_p) / sigma_q"
-    },
-    "pull_incl_sigma_q_p": {
-     "value": -0.946855405329095,
-     "definition": "(q - q_p) / (sigma_q (+) sigma_q_p)"
-    }
-   },
-   "1_to_20_nm": {
-    "emittances_nm": [
-     1,
-     2,
-     4,
-     8,
-     12,
-     16,
-     20
-    ],
-    "law": "ln(sigma_y*/sigma_min) = a + q ln D_y",
-    "q": {
-     "estimate": 0.18675791808354827,
-     "uncertainty": {
-      "value": 0.06796756109699445,
-      "definition": "1-sigma parameter uncertainty from the covariance of the weighted least-squares fit of ln R = a + q ln D_y, weights 1/sigma_ln^2 with sigma on ln R = (se (+) systematic) / value (not rescaled by chi2/ndf)"
-     }
-    },
-    "a": {
-     "estimate": 0.5140781210680068,
-     "uncertainty": {
-      "value": 0.23294157994721038,
-      "definition": "1-sigma parameter uncertainty from the covariance of the weighted least-squares fit of ln R = a + q ln D_y, weights 1/sigma_ln^2 with sigma on ln R = (se (+) systematic) / value (not rescaled by chi2/ndf)"
-     }
-    },
-    "cov_a_q": -0.015731868546403585,
-    "Lambda": {
-     "estimate": 1.6720963206843082,
-     "uncertainty": {
-      "value": 0.3895007587641201,
-      "definition": "Lambda = exp(a); uncertainty Lambda * sigma_a"
-     }
-    },
-    "chi2": 1.2679413685960146,
-    "ndf": 5,
-    "p_value": 0.9381956564951199,
-    "pull": {
-     "value": -0.41993682656525183,
-     "definition": "(q - q_p) / sigma_q"
-    },
-    "pull_incl_sigma_q_p": {
-     "value": -0.41947217299907547,
-     "definition": "(q - q_p) / (sigma_q (+) sigma_q_p)"
-    }
-   }
-  },
-  "per_variation_exponent": {
-   "all_8": {
-    "definition": "the exponent fit repeated on each variation's own points, sigma_ln = (se (+) systematic) / value of that variation; shift = q(variation) - q(default). The fully correlated alternative to the systematic in quadrature",
-    "rows": {
-     "HW 0.05": {
-      "q": 0.1911578715756952,
-      "sigma_q": 0.052568046119256515,
-      "chi2": 1.3813104650604748,
-      "ndf": 6,
-      "shift": 0.024871018750043106
-     },
-     "HW 0.20": {
-      "q": 0.13992936993182878,
-      "sigma_q": 0.047926493711161776,
-      "chi2": 1.2044123649176255,
-      "ndf": 6,
-      "shift": -0.02635748289382331
-     },
-     "threshold 0.10": {
-      "q": 0.10772980986839457,
-      "sigma_q": 0.04705954055985812,
-      "chi2": 1.0192187930301941,
-      "ndf": 6,
-      "shift": -0.05855704295725751
-     },
-     "threshold 0.30": {
-      "q": 0.2158403166111219,
-      "sigma_q": 0.05552258189644754,
-      "chi2": 1.322169571587056,
-      "ndf": 6,
-      "shift": 0.04955346378546982
-     },
-     "bin width x0.5": {
-      "q": 0.203266456725347,
-      "sigma_q": 0.05125854853490724,
-      "chi2": 2.841303241669913,
-      "ndf": 6,
-      "shift": 0.0369796038996949
-     },
-     "bin width x2": {
-      "q": 0.15167883928318188,
-      "sigma_q": 0.05146653193778817,
-      "chi2": 1.2602286787691588,
-      "ndf": 6,
-      "shift": -0.01460801354247021
-     }
-    },
-    "q_min": 0.10772980986839457,
-    "q_max": 0.2158403166111219,
-    "shift_min": -0.05855704295725751,
-    "shift_max": 0.04955346378546982,
-    "shift_rms": 0.038250583210008
-   },
-   "1_to_20_nm": {
-    "definition": "the exponent fit repeated on each variation's own points, sigma_ln = (se (+) systematic) / value of that variation; shift = q(variation) - q(default). The fully correlated alternative to the systematic in quadrature",
-    "rows": {
-     "HW 0.05": {
-      "q": 0.21497346515609114,
-      "sigma_q": 0.06903770218029626,
-      "chi2": 1.0981163746739953,
-      "ndf": 5,
-      "shift": 0.028215547072542868
-     },
-     "HW 0.20": {
-      "q": 0.16062706567973464,
-      "sigma_q": 0.06338007092733088,
-      "chi2": 0.9553579803612623,
-      "ndf": 5,
-      "shift": -0.02613085240381363
-     },
-     "threshold 0.10": {
-      "q": 0.11436785139442193,
-      "sigma_q": 0.061989188683046655,
-      "chi2": 0.9921536860025046,
-      "ndf": 5,
-      "shift": -0.07239006668912634
-     },
-     "threshold 0.30": {
-      "q": 0.23472952016524976,
-      "sigma_q": 0.07177927723457969,
-      "chi2": 1.1497604336471328,
-      "ndf": 5,
-      "shift": 0.04797160208170148
-     },
-     "bin width x0.5": {
-      "q": 0.23527813029205236,
-      "sigma_q": 0.06733768854467521,
-      "chi2": 2.3039213438450763,
-      "ndf": 5,
-      "shift": 0.04852021220850408
-     },
-     "bin width x2": {
-      "q": 0.1656038078079611,
-      "sigma_q": 0.0675928032843292,
-      "chi2": 1.1592357357807053,
-      "ndf": 5,
-      "shift": -0.021154110275587168
-     }
-    },
-    "q_min": 0.11436785139442193,
-    "q_max": 0.23527813029205236,
-    "shift_min": -0.07239006668912634,
-    "shift_max": 0.04852021220850408,
-    "shift_rms": 0.044388891778244115
-   }
-  },
-  "ratio_slope": {
-   "all_8": {
-    "emittances_nm": [
-     0.5,
-     1,
-     2,
-     4,
-     8,
-     12,
-     16,
-     20
-    ],
-    "law": "ln(sigma_min R_1(D_y) / sigma_y*) = c + slope ln D_y",
-    "slope": {
-     "estimate": 0.05099677398231987,
-     "uncertainty": {
-      "value": 0.05166512606255821,
-      "definition": "1-sigma parameter uncertainty from the covariance of the weighted least-squares fit of the law above, weights 1/sigma_ln^2 with sigma on ln R = (se (+) systematic) / value (not rescaled by chi2/ndf)"
-     }
-    },
-    "c": {
-     "estimate": 0.027919547814846565,
-     "uncertainty": {
-      "value": 0.18145220879122115,
-      "definition": "1-sigma parameter uncertainty from the covariance of the weighted least-squares fit of the law above, weights 1/sigma_ln^2 with sigma on ln R = (se (+) systematic) / value (not rescaled by chi2/ndf)"
-     }
-    },
-    "cov_c_slope": -0.009281023937161528,
-    "chi2": 1.2573661619116763,
-    "ndf": 6,
-    "p_value": 0.9739564681533658
-   },
-   "1_to_20_nm": {
-    "emittances_nm": [
-     1,
-     2,
-     4,
-     8,
-     12,
-     16,
-     20
-    ],
-    "law": "ln(sigma_min R_1(D_y) / sigma_y*) = c + slope ln D_y",
-    "slope": {
-     "estimate": 0.03627563625775649,
-     "uncertainty": {
-      "value": 0.06796756109699445,
-      "definition": "1-sigma parameter uncertainty from the covariance of the weighted least-squares fit of the law above, weights 1/sigma_ln^2 with sigma on ln R = (se (+) systematic) / value (not rescaled by chi2/ndf)"
-     }
-    },
-    "c": {
-     "estimate": 0.07661132435643957,
-     "uncertainty": {
-      "value": 0.23294157994721038,
-      "definition": "1-sigma parameter uncertainty from the covariance of the weighted least-squares fit of the law above, weights 1/sigma_ln^2 with sigma on ln R = (se (+) systematic) / value (not rescaled by chi2/ndf)"
-     }
-    },
-    "cov_c_slope": -0.015731868546403585,
-    "chi2": 1.146249185462493,
-    "ndf": 5,
-    "p_value": 0.9499289075565351
-   }
-  },
-  "compression_at_0p5_and_1_nm": {
-   "definition": "R = sigma_y*/sigma_min extracted (1 / the 10-seed mean) and the first-waist prediction R_1(D_y); se_R = se / value^2; se_difference = se_R(0.5 nm) (+) se_R(1 nm)",
-   "rows": {
-    "default": {
-     "R_0p5": 3.897437600214951,
-     "se_R_0p5": 0.0038807513537600265,
-     "R_1nm": 3.9137708820171504,
-     "se_R_1nm": 0.007034131101356228,
-     "R1_0p5": 5.304971417444223,
-     "R1_1nm": 4.967911316508612,
-     "difference": -0.016333281802199284,
-     "se_difference": 0.008033631272393404
-    },
-    "HW 0.05": {
-     "R_0p5": 3.9883613420443207,
-     "se_R_0p5": 0.005525494023680849,
-     "R_1nm": 4.001867540807792,
-     "se_R_1nm": 0.008110552505271422,
-     "R1_0p5": 5.304971417444223,
-     "R1_1nm": 4.967911316508612,
-     "difference": -0.013506198763471478,
-     "se_difference": 0.009813875184986678
-    },
-    "HW 0.20": {
-     "R_0p5": 3.5725670016526756,
-     "se_R_0p5": 0.002986708640020148,
-     "R_1nm": 3.5636027609664644,
-     "se_R_1nm": 0.008470285376921786,
-     "R1_0p5": 5.304971417444223,
-     "R1_1nm": 4.967911316508612,
-     "difference": 0.008964240686211156,
-     "se_difference": 0.008981434343514741
-    },
-    "threshold 0.10": {
-     "R_0p5": 3.4860057563499156,
-     "se_R_0p5": 0.0030253267188900023,
-     "R_1nm": 3.475816240020812,
-     "se_R_1nm": 0.003937770982491824,
-     "R1_0p5": 5.304971417444223,
-     "R1_1nm": 4.967911316508612,
-     "difference": 0.010189516329103476,
-     "se_difference": 0.004965746879028811
-    },
-    "threshold 0.30": {
-     "R_0p5": 4.3335023541162805,
-     "se_R_0p5": 0.01346037129466568,
-     "R_1nm": 4.13798106389265,
-     "se_R_1nm": 0.006567036513157763,
-     "R1_0p5": 5.304971417444223,
-     "R1_1nm": 4.967911316508612,
-     "difference": 0.1955212902236303,
-     "se_difference": 0.01497690101307367
-    },
-    "bin width x0.5": {
-     "R_0p5": 3.906274882221549,
-     "se_R_0p5": 0.004565948774104193,
-     "R_1nm": 3.918070585462968,
-     "se_R_1nm": 0.004489296055196113,
-     "R1_0p5": 5.304971417444223,
-     "R1_1nm": 4.967911316508612,
-     "difference": -0.011795703241419098,
-     "se_difference": 0.006403254428721614
-    },
-    "bin width x2": {
-     "R_0p5": 3.873762273277451,
-     "se_R_0p5": 0.003725127735357411,
-     "R_1nm": 3.8971496182520897,
-     "se_R_1nm": 0.004236628784199599,
-     "R1_0p5": 5.304971417444223,
-     "R1_1nm": 4.967911316508612,
-     "difference": -0.02338734497463868,
-     "se_difference": 0.005641418270243539
-    }
-   }
-  }
+  ]
  },
  "solver_and_deposition_variants": {
   "note": "All four were run at the tuning-ladder settings (NM_CONS / NY_CONS); 'conservative_locus_n_m' gives the production-locus value for comparison. Reported at every emittance run.",

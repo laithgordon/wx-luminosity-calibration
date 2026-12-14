@@ -17,7 +17,7 @@ From a fresh clone, with no configuration, in this order:
 
 ```
 python make_figures.py      # every figure in plots/ that needs only data/
-python paper_numbers.py     # every quoted WarpX number, printed (add --json FILE to save them)
+python paper_numbers.py     # the WarpX calibration numbers, printed (add --json FILE to save them)
 ```
 
 Both read only `data/`. `paper_numbers.py` takes each number from the same code path that draws the corresponding
@@ -29,14 +29,18 @@ figure and never writes to `plots/`.
 python reproduce_paper_numbers.py
 ```
 
-regenerates every WarpX number the paper reports and writes `paper_numbers.json` and `paper_numbers.md`, which are
-committed. The output corresponds to the numbers in the paper: a reviewer can compare `paper_numbers.md` with the
-manuscript without reading the analysis code. It covers:
+regenerates the WarpX calibration numbers reported in the paper and writes `paper_numbers.json` and
+`paper_numbers.md`, which are committed, so they can be compared with the manuscript without reading the analysis code.
+It covers:
 - the luminosity of each configuration and emittance, with the grid actually run and derived ratios and H_D;
 - the n_y^req and n_m^req extractions and the fits to them;
 - κ, the recommendation table from the frozen locus, and D_y;
-- the pinched-core widths, their analysis-choice systematic and exponent fit, the solver and deposition variants, and
-  the PS1 reference.
+- the widths of the original core-width scan and their analysis-choice systematic, the solver and deposition variants,
+  and the PS1 reference;
+- the pass counts and pass-to-pass correlation of the deposition error.
+
+The fits to the original core-width scan are off by default; set `ORIGINAL_CORE_WIDTH_FITS = True` in
+`core_width_syst.py` to include them.
 
 The JSON holds full precision, the definition of every uncertainty, and the data file and selection rule behind every
 row; the Markdown rounds as the paper does. The script reads only committed files under `data/` and needs only
@@ -68,7 +72,6 @@ missing core-width cache, default or variation, from the dumps. All three need `
 | `WX_comparison_L_vs_ey` | L vs ε_y for untuned and tuned WarpX and GP++, with the geometric luminosity |
 | `WX_code_ratio_vs_ey` | WarpX/GP++ luminosity: recommended configurations at 1–20 nm, both frozen at their 20 nm configurations at 40–100 nm |
 | `WX_GP_nx_nm_ladders` | luminosity vs n_m at fixed n_x, 20 nm, WarpX and GP++ side by side (appendix figure) |
-| `WX_core_width_vs_Dy` | minimum Gaussian-core width of the central slice vs `D_y` with the fitted law `e^{−a} D_y^{−q}` and the analysis-choice systematic, and extracted against the first-waist prediction `1/R_1(D_y)` |
 
 **Repository only**
 
@@ -117,7 +120,7 @@ this locus.
 | script | role |
 |---|---|
 | `make_figures.py` | regenerates every figure in `plots/` |
-| `paper_numbers.py` | computes every quoted WarpX number |
+| `paper_numbers.py` | computes the WarpX calibration numbers quoted in the paper |
 | `wxcal.py`, `collect.py` | run bookkeeping, the site configuration, and the extraction that populates `data/results.csv`: `collect.py` integrates each run's `DifferentialLuminosity` spectrum (per-crossing luminosity in m⁻²) and converts it to 10³⁴ cm⁻² s⁻¹ with `1e-4 × n_b × f_rep` (133 bunches × 120 Hz) |
 | `nmreq.py` | the convergence machinery: disruption parameter `D_y(ε_y)`, ladders, plateau rule, ±5 % bracket estimator, Monte-Carlo errors, weighted power-law fits, the first-waist envelope compression `R_1(D_y)`, κ, the frozen production locus, and the readers of the GP++ exports |
 | `richardson.py` | Richardson-extrapolation overlays |
@@ -127,7 +130,7 @@ this locus.
 | `plot_coarse.py`, `plot_nx_nm_coupling.py` | coarse-grid control and the `n_x`–`n_m` coupling test |
 | `plot_beamstrahlung.py` | beamstrahlung on vs off at the recommended configuration; also writes `beamstrahlung_numbers.md` |
 | `plot_core_width.py`, `plot_slice_pinch.py`, `plot_pinch_evolution.py` | the pinched-core measurements from per-step particle dumps; `plot_core_width.py` also builds the `data/slice_*` caches |
-| `core_width_syst.py` | the analysis-choice systematic of the pinched-core width (slice half-width, fit threshold, histogram bin width, one at a time) and the weighted fit of `ln(σ_y*/σ_min) = a + q ln D_y`; reads the `data/slice_*` caches with `numpy` only; `--build` writes missing caches from the dumps (needs `WX_RUN_ROOT`) |
+| `core_width_syst.py` | the analysis-choice systematic of the pinched-core width (slice half-width, fit threshold, histogram bin width, one at a time) and, with `ORIGINAL_CORE_WIDTH_FITS` set, the weighted fit of `ln(σ_y*/σ_min) = a + q ln D_y`; reads the `data/slice_*` caches with `numpy` only; `--build` writes missing caches from the dumps (needs `WX_RUN_ROOT`) |
 | `deposition_error.py`, `depo_corr_stat.py`, `plot_depo_correlation.py` | per-pass deposition error at the waists and its seed statistics |
 | `recommend.py`, `recommend.ipynb` | recommended configuration from beam parameters: the vertical cell count and macroparticle count for either code, with the ranges the study covered enforced as warnings; the notebook is the worked interface and `selftest()` reproduces both recommendation tables |
 | `add_jobs.py`, `submit.py` | job submission: `add_jobs.py` appends runs to `data/joblist.csv`; `submit.py` renders `inputs/template.sbatch` per pending row and submits it |

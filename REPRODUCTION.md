@@ -1,7 +1,7 @@
 # Reproducing the WarpX paper numbers
 
-`reproduce_paper_numbers.py` regenerates every WarpX number reported in the paper from the data committed in this
-repository. It writes `paper_numbers.json` (full precision) and `paper_numbers.md` (tables for comparison with the
+`reproduce_paper_numbers.py` regenerates the WarpX calibration numbers reported in the paper from the data committed in
+this repository. It writes `paper_numbers.json` (full precision) and `paper_numbers.md` (tables for comparison with the
 manuscript). Both files are committed.
 
 ## How to run
@@ -37,11 +37,12 @@ It uses no network access, no environment variables, and no paths outside the re
 | `kappa` | κ per emittance with uncertainty, for WarpX and for GUINEA-PIG++ (from `data/gp_exports/gp_requirements_for_wx.csv`, `sigma_log` column); for each, the weighted mean of ln κ with its uncertainty and the slope of ln κ against ln D_y with χ² and ndf; κ_WarpX/κ_GP with uncertainty and the agreement in σ. R_1 comes from `data/R1_table.npz` for both codes. |
 | `recommendation_table` | n_x, n_y, n_z and n_m from the frozen loci for 0.5–100 nm, next to the settings actually run. |
 | `disruption_parameter` | D_y per emittance, the expression, and its parameters. |
-| `core_width` | Minimum core width / σ_y* per emittance with uncertainty, the first-waist prediction 1/R_1, their ratio, seed count, and the n_y and n_m run. |
-| `core_width_systematic` | The core width under each estimator variation (slice half-width 0.05 and 0.20 σ_z, fit threshold 0.10 and 0.30 of the peak, bin width ×0.5 and ×2), with each deviation and its seed-paired se; the systematic per emittance (maximum and RMS deviation) and the total se ⊕ systematic; the weighted fit of ln(σ_y*/σ_min) = a + q ln D_y over 0.5–20 nm and 1–20 nm (q, Λ = e^a, χ², ndf, p, pulls against q_p with and without its uncertainty); the same fit on each variation's points; the slope of ln(extracted/predicted) vs ln D_y; R and R_1 at 0.5 and 1 nm for every estimator. |
+| `core_width` | Minimum core width / σ_y* per emittance of the original core-width scan, with uncertainty, seed count, and the n_y and n_m run. |
+| `core_width_systematic` | The core width under each estimator variation (slice half-width 0.05 and 0.20 σ_z, fit threshold 0.10 and 0.30 of the peak, bin width ×0.5 and ×2), with each deviation and its seed-paired se; the systematic per emittance (maximum and RMS deviation) and the total se ⊕ systematic. |
 | `solver_and_deposition_variants` | 2D-slice solver, and first-order (CIC) deposition with the 3D and 2D-slice solvers, beside the 3D third-order reference at the same settings. Each has L, seed count, the n_m run and the ratio to the reference. |
 | `ps1_reference` | Nominal 20 nm: mean, std, se, seed count, and the ratio to the published 1.35×10³⁴ cm⁻² s⁻¹. |
 | `wx_over_gp_luminosity` | L_WarpX/L_GP++ per emittance with se, each simulator at its recommended configuration (WarpX `conservative` and `extrapolated_extension`; GUINEA-PIG++ `conservative` and `frozen_extension` from `data/gp_exports/gp_luminosity_for_wx.csv`); its range over 8–100 nm and its value at 1 nm; and, separately, the ratio with both simulators frozen at their 20 nm configurations over 40–100 nm. |
+| `pass_correlation` | Per emittance, the pass count and the mean pass-to-pass correlation of the deposition error (`data/depo_corr_stat.json`); the power-law fit of the pass count against D_y; the accumulation exponent over 2–20 nm; and the departures from the fitted n_y and n_m laws that the extracted accumulation predicts. |
 | `nx_ladders_20nm` | Per n_x (64–8192) at 20 nm: the plateau L_inf where one exists and its ratio to n_x = 512, the top rung and its ratio, the side of approach, n_m^req or its lower bound against eq:law_nm, and the spread of L_inf over n_x = 256–1024. |
 
 ### Conventions
@@ -61,18 +62,22 @@ per-step particle dumps (one read of each dump writes every estimator setting):
 WX_RUN_ROOT=/path/to/run/directories python core_width_syst.py --build --workers 16
 ```
 
-`python core_width_syst.py` without `--build` prints the systematic and fit tables from the committed caches, and
-`WX_CACHED_ONLY=1 python make_figures.py` redraws `plots/WX_core_width_vs_Dy` from the same numbers.
+`python core_width_syst.py` without `--build` prints the systematic table from the committed caches.
+
+The fits to the original core-width scan (the exponent fit, its repeat on each variation, the slope of the ratio to the
+first-waist prediction, and the compression at 0.5 and 1 nm) are off by default. Setting `ORIGINAL_CORE_WIDTH_FITS = True`
+in `core_width_syst.py` adds them to the output of this script, of `core_width_syst.py` and of `paper_numbers.py`, and
+`WX_CACHED_ONLY=1 python make_figures.py` then also draws `plots/WX_core_width_vs_Dy`.
 
 ## What it deliberately does not cover
 
 - **GUINEA-PIG++ numbers**, including the IPC background table and the n_x convergence study. These are reproduced from the [gp-luminosity-calibration](https://github.com/laithgordon/gp-luminosity-calibration) repository.
-- **Material behind repository-only figures and not quoted in the paper**: the coarse-grid control, the n_x–n_m coupling test, the deposition-error correlation study, and the pinch evolution and histograms.
+- **Material behind repository-only figures and not quoted in the paper**: the coarse-grid control, the n_x–n_m coupling test, the per-pass deposition-error profiles, and the pinch evolution and histograms.
 - **Intermediate products**: per-run luminosities, per-step width caches, ladder rungs other than those that define n^req, and settings other than those of the production runs.
 
 ## Verification
 
-At the commit containing this document, on a fresh clone with Python 3.13.15 and numpy 2.4.6, all of the following were confirmed.
+At commit 08a90d8, on a fresh clone with Python 3.13.15 and numpy 2.4.6, all of the following were confirmed.
 
 - **Determinism.** Two consecutive runs give byte-identical `paper_numbers.json` and `paper_numbers.md`.
 - **Internal consistency (1021 checks).** Every derived quantity was recomputed from the rows of the same JSON file with an independent implementation. The GP++ κ was recomputed from `data/gp_exports/gp_requirements_for_wx.csv`. The checks cover:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate every WarpX number reported in the paper from the committed data, and nothing else.
+"""Regenerate the WarpX calibration numbers reported in the paper from the committed data, and nothing else.
 
     python reproduce_paper_numbers.py
 
@@ -17,7 +17,7 @@ cut from data/gp_exports/gp_luminosity_for_wx.csv (for the GP++ kappa that the W
 luminosities in the WarpX/GP++ luminosity ratio). Nothing outside the repository is read and nothing is fetched. The only resampling, the
 Monte Carlo behind the n^req uncertainties, uses a fixed generator seed recorded in the output, so repeated runs write
 identical files. A missing input, or an expected emittance with no qualifying runs, raises instead of writing a partial
-table.
+table. The fits to the original pinched-core scan are off by default (core_width_syst.ORIGINAL_CORE_WIDTH_FITS).
 """
 import csv, json, math
 from collections import Counter, defaultdict
@@ -423,15 +423,18 @@ def core_width(runs):
         rows.append(dict(e_y_nm=e, D_y=D, sigma_min_over_sigma_y_star=float(g),
                          uncertainty=U(err, "sample standard deviation over seeds (ddof = 1) of the per-seed core minimum, "
                                             "and the mean Gaussian-fit parameter error, added in quadrature; normalised by sigma_y^*"),
-                         first_waist_prediction_1_over_R1=1 / R1,
-                         measured_over_prediction=float(g * R1), measured_over_prediction_uncertainty=U(err * R1, "the width uncertainty times R_1"),
                          n_seeds=len(per[e]), n_y=ny, n_m=nm, n_m_over_n_m_cons=rnm))
+        if CWS.ORIGINAL_CORE_WIDTH_FITS:
+            rows[-1].update(first_waist_prediction_1_over_R1=1 / R1, measured_over_prediction=float(g * R1),
+                            measured_over_prediction_uncertainty=U(err * R1, "the width uncertainty times R_1"))
     note = {f"{p} {e:g} nm, n_y {ny}, n_m/n_m^cons {rr}": f"{c} runs: off the locus rule"
             for (p, e, ny, rr), c in sorted(excluded.items())}
-    return dict(rows=rows, provenance=dict(selection=rule, R_1="data/R1_table.npz, linear interpolation in D_y"),
+    data = dict(rows=rows, provenance=dict(selection=rule, R_1="data/R1_table.npz, linear interpolation in D_y"),
                 note_12_16_nm="n_m / n_m^cons = 0.943 and 0.966 at 12 and 16 nm lie inside the [0.90, 1.10] window and are included",
-                excluded_runs=note, luminosity_at_refined_grid=refined_grid_luminosity(runs, nms),
-                width_at_halved_cell=halved_cell_width())
+                excluded_runs=note)
+    if CWS.ORIGINAL_CORE_WIDTH_FITS:
+        data.update(luminosity_at_refined_grid=refined_grid_luminosity(runs, nms), width_at_halved_cell=halved_cell_width())
+    return data
 
 
 def halved_cell_width():
@@ -880,87 +883,94 @@ def markdown(P):
     out.append(table(["ε_y [nm]", "σ_y* [nm]", "D_y"], [[f"{r['e_y_nm']:g}", f"{r['sigma_y_star_m'] * 1e9:.3f}", f"{r['D_y']:.1f}"]
                                                           for r in dy["per_emittance"]]))
 
-    cw = P["core_width"]
-    out.append("\n## 8. Pinched-core width\n\nSelection: " + cw["provenance"]["selection"] + ". " + cw["note_12_16_nm"] + ".\n")
-    out.append(table(["ε_y [nm]", "D_y", "σ_min/σ_y* ± err", "1/R_1", "measured/(1/R_1)", "seeds", "n_y", "n_m", "n_m/n_m^cons"],
-                     [[f"{r['e_y_nm']:g}", f"{r['D_y']:.1f}", pm(r["sigma_min_over_sigma_y_star"], r["uncertainty"]["value"], 3),
-                       f"{r['first_waist_prediction_1_over_R1']:.3f}", pm(r["measured_over_prediction"], r["measured_over_prediction_uncertainty"]["value"], 2),
-                       r["n_seeds"], r["n_y"], r["n_m"], f"{r['n_m_over_n_m_cons']:.3f}"] for r in cw["rows"]]))
+    cw = P["core_width"]; fits_on = CWS.ORIGINAL_CORE_WIDTH_FITS
+    out.append("\n## 8. Pinched-core width (original core-width scan)\n\nSelection: " + cw["provenance"]["selection"] + ". " + cw["note_12_16_nm"] + ".\n")
+    out.append(table(["ε_y [nm]", "D_y", "σ_min/σ_y* ± err"] + (["1/R_1", "measured/(1/R_1)"] if fits_on else [])
+                     + ["seeds", "n_y", "n_m", "n_m/n_m^cons"],
+                     [[f"{r['e_y_nm']:g}", f"{r['D_y']:.1f}", pm(r["sigma_min_over_sigma_y_star"], r["uncertainty"]["value"], 3)]
+                      + ([f"{r['first_waist_prediction_1_over_R1']:.3f}",
+                          pm(r["measured_over_prediction"], r["measured_over_prediction_uncertainty"]["value"], 2)] if fits_on else [])
+                      + [r["n_seeds"], r["n_y"], r["n_m"], f"{r['n_m_over_n_m_cons']:.3f}"] for r in cw["rows"]]))
     out.append("\nerr: " + cw["rows"][0]["uncertainty"]["definition"] + ". Excluded runs: "
                + "; ".join(f"{k} ({v})" for k, v in cw["excluded_runs"].items()) + ".\n")
 
-    rg = cw["luminosity_at_refined_grid"]
-    out.append("\nLuminosity on the refined grid against the recommended configuration (" + rg["provenance"]["definition"] + ").\n")
-    out.append(table(["ε_y [nm]", "n_y refined / recommended", "n_m refined / recommended", "L refined", "L recommended", "ratio"],
-                     [[f"{r['e_y_nm']:g}", f"{r['refined']['n_y']} / {r['recommended']['n_y']}",
-                       f"{r['refined']['n_m']} / {r['recommended']['n_m']}",
-                       f"{r['refined']['L_mean_1e34']:.4f} ({r['refined']['n_seeds']})",
-                       f"{r['recommended']['L_mean_1e34']:.4f} ({r['recommended']['n_seeds']})",
-                       pm(r["L_ratio"], r["L_ratio_se"]["value"], 4)] for r in rg["rows"]]))
+    if fits_on:
+        rg = cw["luminosity_at_refined_grid"]
+        out.append("\nLuminosity on the refined grid against the recommended configuration (" + rg["provenance"]["definition"] + ").\n")
+        out.append(table(["ε_y [nm]", "n_y refined / recommended", "n_m refined / recommended", "L refined", "L recommended", "ratio"],
+                         [[f"{r['e_y_nm']:g}", f"{r['refined']['n_y']} / {r['recommended']['n_y']}",
+                           f"{r['refined']['n_m']} / {r['recommended']['n_m']}",
+                           f"{r['refined']['L_mean_1e34']:.4f} ({r['refined']['n_seeds']})",
+                           f"{r['recommended']['L_mean_1e34']:.4f} ({r['recommended']['n_seeds']})",
+                           pm(r["L_ratio"], r["L_ratio_se"]["value"], 4)] for r in rg["rows"]]))
 
-    hc = cw["width_at_halved_cell"]
-    out.append("\nCore width at n_y = 2 n_y^cons against 4 n_y^cons (" + hc["provenance"]["definition"] + ").\n")
-    out.append(table(["ε_y [nm]", "n_y", "n_m", "occupancy / recommended", "σ_min/σ_y*", "change [%]"],
-                     [row for r in hc["rows"] for row in (
-                         [f"{r['e_y_nm']:g}", r["coarser_grid"]["n_y"], r["coarser_grid"]["n_m"],
-                          f"{r['coarser_grid']['occupancy_over_recommended']:.3f}",
-                          f"{r['coarser_grid']['sigma_min_over_sigma_y_star']:.4f}", ""],
-                         ["", r["finer_grid"]["n_y"], r["finer_grid"]["n_m"],
-                          f"{r['finer_grid']['occupancy_over_recommended']:.3f}",
-                          f"{r['finer_grid']['sigma_min_over_sigma_y_star']:.4f}",
-                          pm(100 * r["relative_change"], 100 * r["relative_change_se"]["value"], 2)])]))
+        hc = cw["width_at_halved_cell"]
+        out.append("\nCore width at n_y = 2 n_y^cons against 4 n_y^cons (" + hc["provenance"]["definition"] + ").\n")
+        out.append(table(["ε_y [nm]", "n_y", "n_m", "occupancy / recommended", "σ_min/σ_y*", "change [%]"],
+                         [row for r in hc["rows"] for row in (
+                             [f"{r['e_y_nm']:g}", r["coarser_grid"]["n_y"], r["coarser_grid"]["n_m"],
+                              f"{r['coarser_grid']['occupancy_over_recommended']:.3f}",
+                              f"{r['coarser_grid']['sigma_min_over_sigma_y_star']:.4f}", ""],
+                             ["", r["finer_grid"]["n_y"], r["finer_grid"]["n_m"],
+                              f"{r['finer_grid']['occupancy_over_recommended']:.3f}",
+                              f"{r['finer_grid']['sigma_min_over_sigma_y_star']:.4f}",
+                              pm(100 * r["relative_change"], 100 * r["relative_change_se"]["value"], 2)])]))
 
     cs = P["core_width_systematic"]; est = cs["estimator"]; vn = list(est["variations"])
-    out.append("\n## 9. Pinched-core width: analysis-choice systematic and exponent fit\n\nSelection: " + cs["provenance"]["selection"]
+    out.append("\n## 9. Pinched-core width (original core-width scan): analysis-choice systematic"
+               + (" and exponent fit" if fits_on else "") + "\n\nSelection: " + cs["provenance"]["selection"]
                + ". Estimator: " + est["definition"] + "; default HW = " + f"{est['default']['HW_sigma_z']:g}" + " σ_z, threshold "
                + f"{est['default']['fit_threshold']:g}, {est['default']['n_bins']} bins. Variations, one at a time on the same runs "
                "and seeds: " + "; ".join(f"{n} (HW {v['HW_sigma_z']:g}, threshold {v['fit_threshold']:g}, {v['n_bins']} bins)"
                                         for n, v in est["variations"].items()) + ".\n")
     r0 = cs["rows"][0]
-    out.append(table(["ε_y [nm]", "D_y", "default", "seed scatter", "se"] + vn + ["syst (max)", "syst (RMS)", "total", "extracted/(1/R_1)"],
+    out.append(table(["ε_y [nm]", "D_y", "default", "seed scatter", "se"] + vn + ["syst (max)", "syst (RMS)", "total"]
+                     + (["extracted/(1/R_1)"] if fits_on else []),
                      [[f"{r['e_y_nm']:g}", f"{r['D_y']:.1f}", f"{r['default']['sigma_min_over_sigma_y_star']:.4f}",
                        f"{r['default']['seed_scatter']['value']:.4f}", f"{r['default']['se']['value']:.4f}"]
                       + [f"{r['variations'][n]['sigma_min_over_sigma_y_star']:.4f}" for n in vn]
                       + [f"{r['systematic_max_deviation']['value']:.4f}", f"{r['systematic_rms_deviation']['value']:.4f}",
-                         f"{r['total']['value']:.4f}", pm(r["extracted_over_prediction"], r["extracted_over_prediction_total"]["value"], 2)]
+                         f"{r['total']['value']:.4f}"]
+                      + ([pm(r["extracted_over_prediction"], r["extracted_over_prediction_total"]["value"], 2)] if fits_on else [])
                       for r in cs["rows"]]))
     out.append("\nColumns 'default' through 'bin width x2': σ_min/σ_y* (10-seed mean) for each estimator. seed scatter: " + r0["default"]["seed_scatter"]["definition"]
                + ". se: " + r0["default"]["se"]["definition"] + ". syst (max): " + r0["systematic_max_deviation"]["definition"]
                + ". syst (RMS): " + r0["systematic_rms_deviation"]["definition"] + ". total: " + r0["total"]["definition"]
-               + "; extracted/(1/R_1) ± total × R_1.\n")
+               + ("; extracted/(1/R_1) ± total × R_1" if fits_on else "") + ".\n")
     out.append("\nDeviation from the default ×10³ ± its seed-paired se ×10³ (" + r0["variations"][vn[0]]["deviation_paired_se"]["definition"] + ").\n")
     out.append(table(["ε_y [nm]"] + vn, [[f"{r['e_y_nm']:g}"] + [f"{1e3 * r['variations'][n]['deviation']:+.1f} ± "
                                                                   f"{1e3 * r['variations'][n]['deviation_paired_se']['value']:.1f}" for n in vn]
                                          for r in cs["rows"]]))
-    ef = cs["exponent_fit"]; f0 = ef["all_8"]
-    out.append("\n**Exponent fit**, " + f0["law"] + ", against q_p = " + f"{cs['provenance']['q_p']} ± {cs['provenance']['sigma_q_p']}"
-               + ". Uncertainties: " + f0["q"]["uncertainty"]["definition"] + ".\n")
-    out.append(table(["emittances", "q ± σ_q", "Λ = e^a ± σ", "χ²/ndf", "p", "pull (q − q_p)/σ_q", "pull incl. σ(q_p)"],
-                     [[f"{f['emittances_nm'][0]:g}–{f['emittances_nm'][-1]:g} nm ({len(f['emittances_nm'])})",
-                       pm(f["q"]["estimate"], f["q"]["uncertainty"]["value"], 3), pm(f["Lambda"]["estimate"], f["Lambda"]["uncertainty"]["value"], 3), f"{f['chi2']:.2f}/{f['ndf']}", f"{f['p_value']:.3f}",
-                       f"{f['pull']['value']:+.2f}", f"{f['pull_incl_sigma_q_p']['value']:+.2f}"] for f in ef.values()]))
-    pv = cs["per_variation_exponent"]
-    out.append("\n**Exponent per variation**: " + pv["all_8"]["definition"] + ".\n")
-    out.append(table(["estimator", "q, 0.5–20 nm", "shift", "q, 1–20 nm", "shift"],
-                     [["default", pm(ef["all_8"]["q"]["estimate"], ef["all_8"]["q"]["uncertainty"]["value"], 3), "",
-                       pm(ef["1_to_20_nm"]["q"]["estimate"], ef["1_to_20_nm"]["q"]["uncertainty"]["value"], 3), ""]]
-                     + [[n] + [x for k in ("all_8", "1_to_20_nm") for x in
-                               (pm(pv[k]["rows"][n]["q"], pv[k]["rows"][n]["sigma_q"], 3), f"{pv[k]['rows'][n]['shift']:+.3f}")]
-                        for n in vn]))
-    out.append("\n" + "; ".join(f"{lab}: q from {pv[k]['q_min']:.3f} to {pv[k]['q_max']:.3f}, shift from {pv[k]['shift_min']:+.3f} to "
-                                 f"{pv[k]['shift_max']:+.3f}, RMS shift {pv[k]['shift_rms']:.3f}"
-                                 for k, lab in (("all_8", "0.5–20 nm"), ("1_to_20_nm", "1–20 nm"))) + ".\n")
-    rs = cs["ratio_slope"]
-    out.append("\n**Ratio slope**, " + rs["all_8"]["law"] + ", same errors.\n")
-    out.append(table(["emittances", "slope ± σ", "χ²/ndf", "p"],
-                     [[f"{f['emittances_nm'][0]:g}–{f['emittances_nm'][-1]:g} nm ({len(f['emittances_nm'])})",
-                       f"{f['slope']['estimate']:+.3f} ± {f['slope']['uncertainty']['value']:.3f}", f"{f['chi2']:.2f}/{f['ndf']}", f"{f['p_value']:.3f}"]
-                      for f in rs.values()]))
-    cp = cs["compression_at_0p5_and_1_nm"]
-    out.append("\n**Compression at 0.5 and 1 nm**: " + cp["definition"] + ".\n")
-    out.append(table(["estimator", "R(0.5 nm) ± se", "R(1 nm) ± se", "R(0.5) − R(1) ± se", "R_1(0.5 nm)", "R_1(1 nm)", "R_1(0.5) − R_1(1)"],
-                     [[n, pm(c["R_0p5"], c["se_R_0p5"], 3), pm(c["R_1nm"], c["se_R_1nm"], 3), pm(c["difference"], c["se_difference"], 3),
-                       f"{c['R1_0p5']:.3f}", f"{c['R1_1nm']:.3f}", f"{c['R1_0p5'] - c['R1_1nm']:+.3f}"] for n, c in cp["rows"].items()]))
+    if fits_on:
+        ef = cs["exponent_fit"]; f0 = ef["all_8"]
+        out.append("\n**Exponent fit**, " + f0["law"] + ", against q_p = " + f"{cs['provenance']['q_p']} ± {cs['provenance']['sigma_q_p']}"
+                   + ". Uncertainties: " + f0["q"]["uncertainty"]["definition"] + ".\n")
+        out.append(table(["emittances", "q ± σ_q", "Λ = e^a ± σ", "χ²/ndf", "p", "pull (q − q_p)/σ_q", "pull incl. σ(q_p)"],
+                         [[f"{f['emittances_nm'][0]:g}–{f['emittances_nm'][-1]:g} nm ({len(f['emittances_nm'])})",
+                           pm(f["q"]["estimate"], f["q"]["uncertainty"]["value"], 3), pm(f["Lambda"]["estimate"], f["Lambda"]["uncertainty"]["value"], 3), f"{f['chi2']:.2f}/{f['ndf']}", f"{f['p_value']:.3f}",
+                           f"{f['pull']['value']:+.2f}", f"{f['pull_incl_sigma_q_p']['value']:+.2f}"] for f in ef.values()]))
+        pv = cs["per_variation_exponent"]
+        out.append("\n**Exponent per variation**: " + pv["all_8"]["definition"] + ".\n")
+        out.append(table(["estimator", "q, 0.5–20 nm", "shift", "q, 1–20 nm", "shift"],
+                         [["default", pm(ef["all_8"]["q"]["estimate"], ef["all_8"]["q"]["uncertainty"]["value"], 3), "",
+                           pm(ef["1_to_20_nm"]["q"]["estimate"], ef["1_to_20_nm"]["q"]["uncertainty"]["value"], 3), ""]]
+                         + [[n] + [x for k in ("all_8", "1_to_20_nm") for x in
+                                   (pm(pv[k]["rows"][n]["q"], pv[k]["rows"][n]["sigma_q"], 3), f"{pv[k]['rows'][n]['shift']:+.3f}")]
+                            for n in vn]))
+        out.append("\n" + "; ".join(f"{lab}: q from {pv[k]['q_min']:.3f} to {pv[k]['q_max']:.3f}, shift from {pv[k]['shift_min']:+.3f} to "
+                                     f"{pv[k]['shift_max']:+.3f}, RMS shift {pv[k]['shift_rms']:.3f}"
+                                     for k, lab in (("all_8", "0.5–20 nm"), ("1_to_20_nm", "1–20 nm"))) + ".\n")
+        rs = cs["ratio_slope"]
+        out.append("\n**Ratio slope**, " + rs["all_8"]["law"] + ", same errors.\n")
+        out.append(table(["emittances", "slope ± σ", "χ²/ndf", "p"],
+                         [[f"{f['emittances_nm'][0]:g}–{f['emittances_nm'][-1]:g} nm ({len(f['emittances_nm'])})",
+                           f"{f['slope']['estimate']:+.3f} ± {f['slope']['uncertainty']['value']:.3f}", f"{f['chi2']:.2f}/{f['ndf']}", f"{f['p_value']:.3f}"]
+                          for f in rs.values()]))
+        cp = cs["compression_at_0p5_and_1_nm"]
+        out.append("\n**Compression at 0.5 and 1 nm**: " + cp["definition"] + ".\n")
+        out.append(table(["estimator", "R(0.5 nm) ± se", "R(1 nm) ± se", "R(0.5) − R(1) ± se", "R_1(0.5 nm)", "R_1(1 nm)", "R_1(0.5) − R_1(1)"],
+                         [[n, pm(c["R_0p5"], c["se_R_0p5"], 3), pm(c["R_1nm"], c["se_R_1nm"], 3), pm(c["difference"], c["se_difference"], 3),
+                           f"{c['R1_0p5']:.3f}", f"{c['R1_1nm']:.3f}", f"{c['R1_0p5'] - c['R1_1nm']:+.3f}"] for n, c in cp["rows"].items()]))
 
     sv = P["solver_and_deposition_variants"]
     out.append("\n## 10. Solver and deposition variants\n\n" + sv["note"] + "\n")

@@ -18,7 +18,12 @@ Reads only committed files: data/joblist.csv, data/R1_table.npz and the caches d
 data/slice_fiterr_<tag>_<label>.csv of the 80 runs on the core-width locus rule (tag 'hw010' for the default settings,
 e.g. 'hw005_thr020_nb080' for a variation). Needs only numpy.
 
-    python core_width_syst.py                 # print the systematic and fit tables
+The exponent fit, its repeat on each variation, the slope of the ratio to the first-waist prediction and the
+compression at 0.5 and 1 nm describe the original pinched-core scan on its own. They are off by default; set
+ORIGINAL_CORE_WIDTH_FITS = True below to report them here, in reproduce_paper_numbers.py and paper_numbers.py, and to
+draw plots/WX_core_width_vs_Dy with make_figures.py.
+
+    python core_width_syst.py                 # print the systematic table (and the fit tables when switched on)
     WX_RUN_ROOT=... python core_width_syst.py --build [--workers N]   # write missing caches from the particle dumps
 """
 import csv, math, os, sys
@@ -33,6 +38,9 @@ VARIATIONS = {"HW 0.05": (0.05, 0.20, 80), "HW 0.20": (0.20, 0.20, 80),
               "threshold 0.10": (0.10, 0.10, 80), "threshold 0.30": (0.10, 0.30, 80),
               "bin width x0.5": (0.10, 0.20, 160), "bin width x2": (0.10, 0.20, 40)}
 FIT_SETS = {"all_8": Q.EYS, "1_to_20_nm": [e for e in Q.EYS if e != 0.5]}
+# The original core-width runs are converged in luminosity but not in the pinched-core width, so the fits to their
+# widths are off by default.
+ORIGINAL_CORE_WIDTH_FITS = False     # fits to the original pinched-core scan; see the module docstring
 SELECTION = ("data/joblist.csv runs of phases PQ, PQ2 with n_y = 4 n_y^cons(e_y) and 0.90 <= n_m / n_m^cons(e_y) <= 1.10 "
              "(the pinched-core rows), all ten seeds at every emittance")
 SE = "standard error of the mean: sample standard deviation over seeds (ddof = 1) of the per-seed core minimum / sqrt(n_seeds)"
@@ -171,9 +179,11 @@ def block(A):
                          variations={n: dict(sigma_min_over_sigma_y_star=A["var"][n][e]["value"], deviation=s["dev"][n],
                                              deviation_paired_se=U(s["paired"][n], PAIRED)) for n in VARIATIONS},
                          systematic_max_deviation=U(s["max"], SYST_MAX), systematic_rms_deviation=U(s["rms"], SYST_RMS),
-                         total=U(math.hypot(b["se"], s["max"]), TOTAL),
-                         R_1=A["R1"][e], extracted_over_prediction=b["value"] * A["R1"][e],
-                         extracted_over_prediction_total=U(math.hypot(b["se"], s["max"]) * A["R1"][e], "the total uncertainty times R_1")))
+                         total=U(math.hypot(b["se"], s["max"]), TOTAL)))
+        if ORIGINAL_CORE_WIDTH_FITS:
+            rows[-1].update(R_1=A["R1"][e], extracted_over_prediction=b["value"] * A["R1"][e],
+                            extracted_over_prediction_total=U(math.hypot(b["se"], s["max"]) * A["R1"][e],
+                                                              "the total uncertainty times R_1"))
     E = lambda v, u, d: dict(estimate=float(v), uncertainty=U(u, d))
     SL = FIT.replace("ln R = a + q ln D_y", "the law above")
     fits = {k: dict(emittances_nm=f["emittances_nm"], law="ln(sigma_y*/sigma_min) = a + q ln D_y",
@@ -192,7 +202,7 @@ def block(A):
     comp = dict(definition="R = sigma_y*/sigma_min extracted (1 / the 10-seed mean) and the first-waist prediction R_1(D_y); "
                            "se_R = se / value^2; se_difference = se_R(0.5 nm) (+) se_R(1 nm)",
                 rows={n: v for n, v in A["comp"].items()})
-    return dict(provenance=dict(selection=SELECTION,
+    data = dict(provenance=dict(selection=SELECTION,
                                 caches="data/slice_widths_<tag>_<label>.csv and data/slice_fiterr_<tag>_<label>.csv; tag "
                                        "'hw010' for the default settings, 'hw<HW x 100>_thr<threshold x 100>_nb<bins>' otherwise",
                                 R_1="data/R1_table.npz, linear interpolation in D_y", q_p=Q.Q_P, sigma_q_p=Q.SQ_P),
@@ -202,7 +212,10 @@ def block(A):
                                           "slice |z - z_bar| < HW sigma_z, about its centroid, using the bins above "
                                           "fit_threshold x the peak; the two beams averaged; normalised by sigma_y*",
                                variations={n: dict(HW_sigma_z=s[0], fit_threshold=s[1], n_bins=s[2]) for n, s in VARIATIONS.items()}),
-                rows=rows, exponent_fit=fits, per_variation_exponent=pv, ratio_slope=slopes, compression_at_0p5_and_1_nm=comp)
+                rows=rows)
+    if ORIGINAL_CORE_WIDTH_FITS:
+        data.update(exponent_fit=fits, per_variation_exponent=pv, ratio_slope=slopes, compression_at_0p5_and_1_nm=comp)
+    return data
 
 
 def _build(label):
@@ -225,7 +238,7 @@ if __name__ == "__main__":
         print(f"{e:>5g} {A['base'][e]['value']:8.4f} {A['base'][e]['se']:7.4f} "
               + " ".join(f"{A['var'][n][e]['value']:14.4f}" for n in VARIATIONS)
               + f" {A['syst'][e]['max']:8.4f} {A['syst'][e]['rms']:7.4f}")
-    for k, f in A["fits"].items():
+    for k, f in (A["fits"].items() if ORIGINAL_CORE_WIDTH_FITS else ()):
         pv = A["per_var"][k]; s = A["slopes"][k]
         print(f"{k}: q = {f['q']:.4f} ± {f['sigma_q']:.4f}, Lambda = {f['Lambda']:.3f} ± {f['sigma_Lambda']:.3f}, "
               f"chi2/ndf = {f['chi2']:.2f}/{f['ndf']}, p = {f['p']:.3f}, pull {f['pull']:+.2f} ({f['pull_incl_sigma_q_p']:+.2f} incl. sigma_q_p); "
