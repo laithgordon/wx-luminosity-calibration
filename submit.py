@@ -12,19 +12,21 @@ Only 'pending' jobs are ever submitted (safe to re-run). Each job gets its own
 run directory under wxcal.RUN_ROOT/<label>/ (env WX_RUN_ROOT) with the rendered
 sbatch kept alongside the outputs.
 """
-import argparse, subprocess, re
+import argparse, os, subprocess, re
 import wxcal as W
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--phase", nargs="*", default=None)
 ap.add_argument("--label", nargs="*", default=None)
 ap.add_argument("--limit", type=int, default=None)
-ap.add_argument("--account", default="m4272_g")
+ap.add_argument("--account", default=os.environ.get("WX_ACCOUNT"), help="project to charge (default: $WX_ACCOUNT)")
 ap.add_argument("--qos", default=None, help="override the joblist qos for this batch")
 ap.add_argument("--extra", default="", help="extra WarpX args appended to the command line")
 ap.add_argument("--numprocs", default=None, help='override decomposition, e.g. "2 2 2"')
 ap.add_argument("--dry-run", action="store_true")
 args = ap.parse_args()
+if not args.account:
+    ap.error("set --account or the WX_ACCOUNT environment variable")
 
 rows = W.read_joblist()
 template = open(W.TEMPLATE).read()

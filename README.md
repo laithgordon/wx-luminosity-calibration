@@ -95,10 +95,11 @@ regenerate figures or numbers from `data/`.
 
 | variable | used by | default | value in the study (NERSC Perlmutter) |
 |---|---|---|---|
-| `WX_RUN_ROOT` | `collect.py`, `submit.py`, `depo_corr_stat.py`, dump-based figures | `runs/` | `/pscratch/sd/l/laithg/simulations/wx_calibration` |
-| `WX_WARPX_EXE` | `submit.py` | `warpx.3d.MPI.CUDA.DP.PDP.OPMD.FFT.QED` | `/pscratch/sd/l/laithg/WarpX/build/bin/warpx.3d.MPI.CUDA.DP.PDP.OPMD.FFT.QED` |
-| `WX_QED_TABLE_DIR` | `submit.py` | `qed_tables/` | `/global/cfs/cdirs/m4272/aforment/qed_tables` |
+| `WX_RUN_ROOT` | `collect.py`, `submit.py`, `depo_corr_stat.py`, dump-based figures | `runs/` | `$PSCRATCH/simulations/wx_calibration` |
+| `WX_WARPX_EXE` | `submit.py` | `warpx.3d.MPI.CUDA.DP.PDP.OPMD.FFT.QED` | `$PSCRATCH/WarpX/build/bin/warpx.3d.MPI.CUDA.DP.PDP.OPMD.FFT.QED` |
+| `WX_QED_TABLE_DIR` | `submit.py` | `qed_tables/` | a shared project directory on `/global/cfs` |
 | `WX_SITE_ENV` | `submit.py` | `inputs/site_env_perlmutter.sh` | (default) |
+| `WX_ACCOUNT` | `submit.py` | none: set it or pass `--account` | the NERSC project charged |
 
 `inputs/site_env_perlmutter.sh` is the module and library environment of the study's WarpX build on Perlmutter;
 replace it on another machine. The QED lookup-table paths are passed to WarpX on the command line at submission, so

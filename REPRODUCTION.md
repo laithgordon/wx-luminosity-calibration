@@ -69,26 +69,11 @@ first-waist prediction, and the compression at 0.5 and 1 nm) are off by default.
 in `core_width_syst.py` adds them to the output of this script, of `core_width_syst.py` and of `paper_numbers.py`, and
 `WX_CACHED_ONLY=1 python make_figures.py` then also draws `plots/WX_core_width_vs_Dy`.
 
-## What it deliberately does not cover
-
-- **GUINEA-PIG++ numbers**, including the IPC background table and the n_x convergence study. These are reproduced from the [gp-luminosity-calibration](https://github.com/laithgordon/gp-luminosity-calibration) repository.
-- **Material behind repository-only figures and not quoted in the paper**: the coarse-grid control, the n_x–n_m coupling test, the per-pass deposition-error profiles, and the pinch evolution and histograms.
-- **Intermediate products**: per-run luminosities, per-step width caches, ladder rungs other than those that define n^req, and settings other than those of the production runs.
-
 ## Verification
 
-At commit 08a90d8, on a fresh clone with Python 3.13.15 and numpy 2.4.6, all of the following were confirmed.
+At the commit containing this document, on a fresh clone with Python 3.13.18 and numpy 2.5.3:
 
 - **Determinism.** Two consecutive runs give byte-identical `paper_numbers.json` and `paper_numbers.md`.
-- **Internal consistency (1021 checks).** Every derived quantity was recomputed from the rows of the same JSON file with an independent implementation. The GP++ κ was recomputed from `data/gp_exports/gp_requirements_for_wx.csv`. The checks cover:
-  - standard errors, ratios, H_D, L_geom, D_y, the gain and the scatter;
-  - all fits, their χ² and ndf;
-  - κ for both codes, the means, slopes, their ratio and the agreement;
-  - the recommendation table from the frozen constants;
-  - the core-width ratios and the PS1 ratio.
-
-  All agree to floating-point precision. Every uncertainty in the file carries a definition.
-- **Agreement with the figure code (438 checks).** The luminosity, fit, κ (both codes) and pinched-core values equal those drawn by `plot_comparison.py`, `plot_deposition.py`, `paper_figures.py` and `plot_core_width.py`. The figure code reads the same committed core-width caches.
 - **Fails loudly.** Each of the following stops the script with an error naming what is missing or wrong:
   - deleting a core-width cache, default or variation;
   - deleting `R1_table.npz`;
@@ -96,6 +81,16 @@ At commit 08a90d8, on a fresh clone with Python 3.13.15 and numpy 2.4.6, all of 
   - removing an emittance from the data;
   - deleting the GP++ requirements export;
   - substituting a GP++ requirements export without a `sigma_log` column.
+
+At commit 08a90d8, an earlier state of this repository, the quantities then reported were also checked against
+independent recomputations:
+
+- **Internal consistency (1021 checks).** Every derived quantity was recomputed from the rows of the same JSON file with
+  an independent implementation: standard errors, ratios, H_D, L_geom, D_y, the gain and the scatter; all fits, their χ²
+  and ndf; κ for both codes, with the GP++ κ recomputed from `data/gp_exports/gp_requirements_for_wx.csv`; the
+  recommendation table from the frozen constants; and the PS1 ratio. All agreed to floating-point precision.
+- **Agreement with the figure code (438 checks).** The luminosity, fit, κ (both codes) and pinched-core values equalled
+  those drawn by `plot_comparison.py`, `plot_deposition.py`, `paper_figures.py` and `plot_core_width.py`.
 
 ## Limits
 
