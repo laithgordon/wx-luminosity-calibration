@@ -64,6 +64,7 @@ missing core-width cache, default or variation, from the dumps. All three need `
 
 | figure | content |
 |---|---|
+| `WX_core_width_M8` | minimum core width of the central slice at M = 8, i.e. (n_y, n_m) = 8 (n_y^rec, n_m^rec), vs `D_y`, with the fitted law, the estimator systematic measured on the same runs, and the ratio to the first-waist prediction `1/R_1(D_y)`; drawn by `plot_core_width_m8.py` |
 | `WX_L_vs_nm` | luminosity vs macroparticle count per ε_y (the macroparticle tuning ladders) |
 | `WX_L_vs_ny` | luminosity vs vertical cell count per ε_y (the vertical-resolution tuning ladders) |
 | `WX_nm_req_convergence` | the requirement `n_m^req/(n_x n_y n_z)` vs `D_y` with its power-law fit and the frozen production locus |
@@ -131,6 +132,7 @@ this locus.
 | `plot_coarse.py`, `plot_nx_nm_coupling.py` | coarse-grid control and the `n_x`–`n_m` coupling test |
 | `plot_beamstrahlung.py` | beamstrahlung on vs off at the recommended configuration; also writes `beamstrahlung_numbers.md` |
 | `plot_core_width.py`, `plot_slice_pinch.py`, `plot_pinch_evolution.py` | the pinched-core measurements from per-step particle dumps; `plot_core_width.py` also builds the `data/slice_*` caches |
+| `pk_convergence.py`, `pk_core_width_fit.py`, `plot_core_width_m8.py` | the pinch-convergence study (phase PK): the core width at each rung M, the M = 8 exponent fit with its estimator systematic, and `WX_core_width_M8`; read only the cached widths; see `PINCH_CONVERGENCE.md` |
 | `core_width_syst.py` | the analysis-choice systematic of the pinched-core width (slice half-width, fit threshold, histogram bin width, one at a time) and, with `ORIGINAL_CORE_WIDTH_FITS` set, the weighted fit of `ln(σ_y*/σ_min) = a + q ln D_y`; reads the `data/slice_*` caches with `numpy` only; `--build` writes missing caches from the dumps (needs `WX_RUN_ROOT`) |
 | `deposition_error.py`, `depo_corr_stat.py`, `plot_depo_correlation.py` | per-pass deposition error at the waists and its seed statistics |
 | `recommend.py`, `recommend.ipynb` | recommended configuration from beam parameters: the vertical cell count and macroparticle count for either code, with the ranges the study covered enforced as warnings; the notebook is the worked interface and `selftest()` reproduces both recommendation tables |
@@ -144,6 +146,7 @@ this locus.
 | `input_calib_C3_250_2dslice.txt` | variant: 2D-slice solver |
 | `input_calib_C3_250_cic.txt` | variant: first-order (CIC) deposition, 3D solver |
 | `input_calib_C3_250_2dslice_cic.txt` | variant: both |
+| `input_calib_C3_250_pinch.txt`, `template_pinch.sbatch`, `template_pinch_a100.sbatch` | the pinch-convergence runs: the default deck with per-step particle dumps (`y z w`, steps 40–75) added, and the S3DF CPU and A100 Slurm templates; see `PINCH_CONVERGENCE.md` |
 | `template.sbatch`, `site_env_perlmutter.sh` | the Slurm template `submit.py` renders (whole GPU nodes, 4 ranks per node, a watchdog that cancels a run whose solver has aborted) and the site environment it sources |
 
 ## Datasets (`data/`)
@@ -153,7 +156,8 @@ this locus.
 | `results.csv` — one row per WarpX run: ε_y, σ_y, grid (`nx, ny, nz`), `nm`, seed, luminosity `L` in 10³⁴ cm⁻² s⁻¹, and `solver` (`3d`; `2d` 2D-slice; `3d_cic`/`2d_cic` first-order deposition) | every luminosity figure, `paper_numbers.py` |
 | `joblist.csv` — the run register (label, phase, grid, `n_m`, seed, node/walltime, status) | `plot_core_width.py`, `collect.py`, `submit.py` |
 | `slice_widths_hw010_*.csv`, `slice_fiterr_hw010_*.csv` — per-step central-slice widths and core-fit errors cached from the particle dumps | `plot_core_width.py`, `depo_corr_stat.py`, `deposition_error.py` |
-| `slice_widths_hw<HW>_thr<threshold>_nb<bins>_*.csv`, `slice_fiterr_hw<HW>_thr<threshold>_nb<bins>_*.csv` — the same caches for the six estimator variations of the 80 pinched-core runs (e.g. `hw005_thr020_nb080`: HW = 0.05 σ_z, threshold 0.20, 80 bins) | `core_width_syst.py`, `plot_core_width.py`, `reproduce_paper_numbers.py` |
+| `slice_widths_hw<HW>_thr<threshold>_nb<bins>_*.csv`, `slice_fiterr_hw<HW>_thr<threshold>_nb<bins>_*.csv` — the same caches for the six estimator variations of the 80 original pinched-core runs and the 40 M = 8 pinch-convergence runs (e.g. `hw005_thr020_nb080`: HW = 0.05 σ_z, threshold 0.20, 80 bins) | `core_width_syst.py`, `plot_core_width.py`, `reproduce_paper_numbers.py` |
+| `pk_lumi.csv` — luminosity of each pinch-convergence run (phase PK), kept apart from `results.csv`; `pk_convergence.json` and `core_width_M8_fit.json` — the core width per rung and the M = 8 fit | `pk_convergence.py`, `plot_core_width_m8.py` |
 | `R1_table.npz` — first-waist envelope compression `R_1(D_y)` | `nmreq.py`, `plot_core_width.py` |
 | `depo_corr_stat.json` — per-seed deposition-error correlations | `plot_depo_correlation.py` |
 | `results_bsoff.csv` — the recommended configuration re-run with beamstrahlung off (`beam1/beam2.do_qed_quantum_sync = 0`), 8 ε_y × 5 seeds; same columns as `results.csv` plus `beamstrahlung`. Kept apart from `results.csv` so no calibration fit or figure can read it | `plot_beamstrahlung.py` |

@@ -38,6 +38,8 @@ if ids:
 for r in rows:
     if r["status"] in ("pending", "cancelled"):
         continue                      # never submitted / withdrawn by hand: nothing to collect
+    if r["phase"] in W.PINCH_PHASES:
+        continue                      # luminosity in data/pk_lumi.csv (W.PINCH_PHASES)
     L_rate = None
     if r["status"] == "done" and r["L_rate"]:
         # already collected once: reuse the stored value instead of re-reading

@@ -14,7 +14,7 @@ python reproduce_paper_numbers.py          # about 2 s; needs Python >= 3.10 and
 
 Compare `paper_numbers.md` with the manuscript, or run `git diff` after the script to compare with the committed outputs.
 
-The committed `paper_numbers.json` is reproduced to floating-point last-digit precision: a few values can differ in their final digit between platforms, and no quoted value depends on those digits.
+The committed `paper_numbers.json` is reproduced to floating-point last-digit precision: a few values can differ in their final digit on another machine, and no quoted value depends on those digits.
 
 It reads only files under `data/`:
 - `results.csv` and `joblist.csv`;
@@ -68,6 +68,13 @@ The fits to the original core-width scan (the exponent fit, its repeat on each v
 first-waist prediction, and the compression at 0.5 and 1 nm) are off by default. Setting `ORIGINAL_CORE_WIDTH_FITS = True`
 in `core_width_syst.py` adds them to the output of this script, of `core_width_syst.py` and of `paper_numbers.py`, and
 `WX_CACHED_ONLY=1 python make_figures.py` then also draws `plots/WX_core_width_vs_Dy`.
+
+## Pinch-convergence study
+
+The M = 8 core widths of the manuscript's core-width figure, the exponent fit, the ratio slope and the M = 16
+substitution come from the pinch-convergence runs. `python pk_convergence.py`, `python pk_core_width_fit.py` and
+`python plot_core_width_m8.py` regenerate them from the committed caches; the last writes `data/core_width_M8_fit.json`
+and `plots/WX_core_width_M8`. `PINCH_CONVERGENCE.md` describes the runs.
 
 ## Verification
 

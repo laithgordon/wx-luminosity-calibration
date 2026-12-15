@@ -96,7 +96,7 @@ def load_runs():
                                                      round(float(L), 6))
     phases = defaultdict(list)
     for j in csv.DictReader(open(DATA / "joblist.csv")):
-        if j["status"] == "done":
+        if j["status"] == "done" and j["phase"] not in W.PINCH_PHASES:
             phases[key(j["e_y_nm"], j["nx"], j["ny"], j["nz"], j["nm"], j["seed"], W.SOLVER_TAG.get(j["phase"], "3d"),
                        j["L_rate"])].append(j["phase"])
     runs = []

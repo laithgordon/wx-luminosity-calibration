@@ -26,6 +26,7 @@ runpy.run_path("nx_ladders.py", run_name="__main__")
 import core_width_syst as CWS
 if CWS.ORIGINAL_CORE_WIDTH_FITS:
     import plot_core_width as PCW; PCW.draw()
+runpy.run_path("plot_core_width_m8.py", run_name="__main__")      # WX_core_width_M8 (pinch-convergence study)
 import plot_depo_correlation as PDC; PDC.draw() if hasattr(PDC, "draw") else runpy.run_path("plot_depo_correlation.py", run_name="__main__")
 import plot_beamstrahlung as PB; PB.table(*PB.draw())
 if "--dumps" in sys.argv:
